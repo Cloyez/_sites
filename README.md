@@ -14,11 +14,13 @@ also in [繁體中文](https://echojustus.github.io/clogem-support/zh-hant/),
 - All of these are public: leave out personal details, license keys and
   videos.
 - **Business, privacy and legal:** EchoJustus.Studio@outlook.com.
-- **Each app's own support address and privacy policy** are on its page:
+- **Each app's or project's own support address and privacy policy** are on
+  its page:
 
-| App | Support and privacy |
+| App or project | Support and privacy |
 |---|---|
 | Wmark Pro: Video Watermarker | https://echojustus.github.io/clogem-support/wmark-pro/ |
+| clogem-press | https://echojustus.github.io/clogem-support/clogem-press/ |
 
 The open-source projects (clogem-wmark, clogem-press) take issues and
 pull requests in their own repositories.
@@ -61,8 +63,10 @@ Three parts, in this order (owner, 2026-10-02; the apps first since
    and its policy, and a note that tools like clogem-press will get Pro
    editions as they mature.
 2. **Open-source core software:** clogem-hstry, clogem-press and
-   clogem-wmark, each with its icon and a link to its source (or, while
-   the source isn't public, a line that says so).
+   clogem-wmark, each with its icon, any support page and documentation of
+   its own (in the reader's language when available, else marked as
+   English), and a link to its source (or, while the source isn't public,
+   a line that says so).
 3. **Feedback & support:** the Discussions categories and the bug report
    form (below, "Feedback"), and the business address for what shouldn't
    be public.
@@ -150,13 +154,13 @@ Fontworks' Klee, so English is written in the same hand as Chinese.
 - **Each Kai page embeds its own two subsets** as WOFF2 `data:` URIs, so it
   still loads nothing from elsewhere: the characters it sets in each
   weight, and printable ASCII. The full font is about 19 MB a weight; the
-  subsets, 23 KB (English), 89 KB (Simplified Chinese) and 104 KB
+  subsets, 23 KB (English), 100 KB (Simplified Chinese) and 119 KB
   (Traditional Chinese), a third more in base64. Those pages grew from
   69 KB to 101 KB, 189 KB and 208 KB, and the 404 page from 19 KB to
   55 KB; the Portuguese and Spanish ones stay at 70 KB. The hub's own
   mark (`icons/README.md`) adds 6.3 KB to every page, so they are now
-  107 KB, 195 KB and 215 KB, the 404 page 62 KB, and the Portuguese and
-  Spanish ones 76 KB. A browser shows the text at once and swaps the face
+  108 KB, 211 KB and 235 KB, the 404 page 62 KB, and the Portuguese and
+  Spanish ones 77 KB. A browser shows the text at once and swaps the face
   in (`font-display: swap`).
 - **After a change to the words,** `bb test` fails if a page sets a
   character its subset lacks (the page would still work, with that

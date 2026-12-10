@@ -27,6 +27,7 @@
   :later-label           "Próximamente"
   :open-source-tag       "Código abierto · {license}"
   :links-label           "Enlaces de {name}"
+  :docs                  "Documentación"
   :source                "Código fuente en GitHub"
   :get-label             "Consigue {app} en la {store}"
   :download-from         "Descárgalo en la"
@@ -51,7 +52,7 @@
                    :about    "Una herramienta local-first para capturar, buscar y analizar historiales de chat."
                    :status   "En una fase temprana de desarrollo. Su código fuente aún no es público."}
    "clogem-press" {:subtitle "Bases de conocimiento, blogs y documentación"
-                   :about    "Un generador de sitios para bases de conocimiento, blogs y documentación, con contenido en hasta cinco idiomas. Funciona con Babashka, sin ninguna otra dependencia."}
+                   :about    "Genera cuatro formatos de sitio a partir de Markdown puro: base de conocimiento con blog, base de conocimiento independiente, blog en una sola carpeta sin árbol de directorios o sitio de documentación. Funciona desde una plantilla lista con un único binario de Babashka, sin Node.js, npm, Python, JDK, archivos JAR ni variables de entorno, en local o mediante GitHub Actions. Incluye 10 idiomas de interfaz con traducciones por artículo desacopladas bajo un mismo enlace permanente, 7 temas WCAG-AA en 4 modos de color, y búsqueda Pagefind, resaltado Chroma, matemáticas KaTeX y complementos de diagramas autoalojados por página, sin CDN externas."}
    "clogem-wmark" {:subtitle "Marcas de agua en vídeo, el núcleo abierto"
                    :about    "Marcas de agua por lotes en vídeos, que encarecen eliminarlas con IA: un logotipo que gira en 3D y textos de advertencia en momentos fijados por una clave. El motor, la línea de comandos y la interfaz web sobre los que se construye Wmark Pro."}}}
 

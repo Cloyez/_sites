@@ -66,31 +66,50 @@
 
 (def ^:private github-repo #"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+")
 
-(defn- check-projects [{:keys [title lead projects]}]
-  (concat
-   (when-not (and (text? title) (text? lead)) [":open-source needs :title and :lead"])
-   (when-not (seq projects) [":open-source must list at least one project"])
-   (when (and (seq projects) (not (apply distinct? (map :id projects))))
-     [":open-source's projects must each have their own :id"])
-   (for [{:keys [id name subtitle about icon accent repo license status] :as project} projects
-         problem [(when-not (and (string? id) (re-matches one-name id))
-                    "its :id must be one lowercase name")
-                  (when-not (every? text? [name subtitle about])
-                    "it needs :name, :subtitle and :about")
-                  (when-not (and (string? icon) (re-matches #"icons/[a-z0-9-]+\.(svg|png)" icon))
-                    "its :icon must be an .svg or .png file in icons/")
-                  (when-not (colours? accent)
-                    "its :accent must be two colours like #7A63DC")
-                  (when-not (= 1 (count (remove nil? [repo status])))
-                    "it needs a :repo (its source) or a :status (while the source isn't public), not both")
-                  (when (and (some? repo) (not (and (string? repo) (re-matches github-repo repo))))
-                    "its :repo must be a GitHub repository's https address")
-                  (when (and (some? repo) (not (text? license)))
-                    "with a :repo, it names its :license")
-                  (when (and (some? status) (not (text? status)))
-                    "its :status must be text")]
-         :when problem]
-     (str "project " (pr-str (or id project)) ": " problem))))
+(defn- https? [v]
+  (and (text? v) (str/starts-with? v "https://") (> (count (str/trim v)) 8)))
+
+(defn- project-link-problem [k v other-langs]
+  (when (some? v)
+    (cond
+      (not (and (map? v) (https? (:url v)) (every? #{:url :languages} (keys v))))
+      (str "its " k " needs an https :url")
+      (and (contains? v :languages)
+           (not (and (map? (:languages v))
+                     (every? (fn [[lang url]] (and (contains? other-langs lang) (https? url)))
+                             (:languages v)))))
+      (str "its " k " :languages must map other language :ids to https addresses"))))
+
+(defn- check-projects
+  ([open-source] (check-projects open-source nil))
+  ([{:keys [title lead projects]} language-ids]
+   (let [other-langs (set (remove #{"en"} language-ids))]
+     (concat
+      (when-not (and (text? title) (text? lead)) [":open-source needs :title and :lead"])
+      (when-not (seq projects) [":open-source must list at least one project"])
+      (when (and (seq projects) (not (apply distinct? (map :id projects))))
+        [":open-source's projects must each have their own :id"])
+      (for [{:keys [id name subtitle about icon accent support docs repo license status] :as project} projects
+            problem [(when-not (and (string? id) (re-matches one-name id))
+                       "its :id must be one lowercase name")
+                     (when-not (every? text? [name subtitle about])
+                       "it needs :name, :subtitle and :about")
+                     (when-not (and (string? icon) (re-matches #"icons/[a-z0-9-]+\.(svg|png)" icon))
+                       "its :icon must be an .svg or .png file in icons/")
+                     (when-not (colours? accent)
+                       "its :accent must be two colours like #7A63DC")
+                     (when-not (= 1 (count (remove nil? [repo status])))
+                       "it needs a :repo (its source) or a :status (while the source isn't public), not both")
+                     (when (and (some? repo) (not (and (string? repo) (re-matches github-repo repo))))
+                       "its :repo must be a GitHub repository's https address")
+                     (when (and (some? repo) (not (text? license)))
+                       "with a :repo, it names its :license")
+                     (project-link-problem :support support other-langs)
+                     (project-link-problem :docs docs other-langs)
+                     (when (and (some? status) (not (text? status)))
+                       "its :status must be text")]
+            :when problem]
+        (str "project " (pr-str (or id project)) ": " problem))))))
 
 (defn- check-apps [commercial apps language-ids]
   (concat
@@ -161,7 +180,7 @@
   templates: {app}, {store}, {name} and {license} are filled in."
   [:heading :description-tail :on-this-page :jump-apps :jump-open-source :jump-feedback
    :language :theme :theme-auto :theme-auto-title :theme-light :theme-light-title
-   :theme-dark :theme-dark-title :later :later-label :open-source-tag :links-label :source
+   :theme-dark :theme-dark-title :later :later-label :open-source-tag :links-label :docs :source
    :get-label :download-from :features :privacy :feedback :in-english :browse
    :business-title :business-about :footer-privacy
    :not-found-title :not-found-text :not-found-where :not-found-description])
@@ -187,7 +206,7 @@
      [":business must be an email address"])
    (check-languages languages)
    (check-ui ui)
-   (check-projects open-source)
+   (check-projects open-source (map :id languages))
    (check-apps commercial apps (map :id languages))
    (check-feedback feedback)))
 
@@ -776,17 +795,33 @@
 (defn- mailto [email subject]
   (str "mailto:" email "?subject=" (str/replace (URLEncoder/encode ^String subject "UTF-8") "+" "%20")))
 
-(defn- project-card [ui {:keys [id name subtitle about icon-uri repo license status]}]
+(defn- project-link
+  "A project's link (its :support page or its :docs) in `current`'s language
+  when :languages names one, else its English :url: from a page in another
+  language, that says so (:in-english) and carries hreflang."
+  [ui english? current label {:keys [url languages]}]
+  (let [own         (when-not english? (get languages (:id current)))
+        in-english? (not (or english? (some? own)))]
+    {:attrs (cond-> {:href (or own url)} in-english? (assoc :hreflang "en"))
+     :text  (str label (when in-english? (:in-english ui)))}))
+
+(defn- project-card [ui english? current {:keys [id name subtitle about icon-uri support docs repo license status]}]
   [:article {:class (str "project project-" id)}
    [:img.app-icon {:src icon-uri :alt "" :width "56" :height "56"}]
    [:h3 name]
    [:p.sub subtitle]
    [:p.about about]
    (if repo
-     (list
-      [:span.tag (fill (:open-source-tag ui) {:license license})]
-      [:nav.links {:aria-label (fill (:links-label ui) {:name name})}
-       [:a.primary {:href repo} (:source ui)]])
+     (let [links (keep identity
+                       [(when support (project-link ui english? current (:features ui) support))
+                        (when docs    (project-link ui english? current (:docs ui) docs))
+                        {:attrs {:href repo} :text (:source ui)}])]
+       (list
+        [:span.tag (fill (:open-source-tag ui) {:license license})]
+        [:nav.links {:aria-label (fill (:links-label ui) {:name name})}
+         (map-indexed (fn [i {:keys [attrs text]}]
+                        [(if (zero? i) :a.primary :a) attrs text])
+                      links)]))
      [:p.status status])])
 
 (defn- app-card
@@ -846,7 +881,7 @@
        [:section#open-source {:aria-labelledby "open-source-title"}
         [:h2#open-source-title (:title os)]
         [:p.section-lead (:lead os)]
-        [:div.projects (map (partial project-card ui) projects)]]
+        [:div.projects (map (partial project-card ui english? current) projects)]]
        [:section#feedback {:aria-labelledby "feedback-title"}
         [:h2#feedback-title (:title fb)]
         [:p.section-lead (:lead fb)]

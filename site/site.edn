@@ -48,6 +48,7 @@
   :later-label           "Coming later"
   :open-source-tag       "Open source · {license}"
   :links-label           "{name} links"
+  :docs                  "Documentation"
   :source                "Source on GitHub"
   :get-label             "Get {app} from the {store}"
   :download-from         "Download from the"
@@ -84,10 +85,17 @@
    {:id       "clogem-press"
     :name     "clogem-press"
     :subtitle "Knowledge bases, blogs and docs"
-    :about    "A site generator for knowledge bases, blogs and documentation, with content in up to five languages. It runs on Babashka, with no other dependencies."
+    :about    "Builds four site layouts from plain Markdown: knowledge base with blog, standalone knowledge base, single-folder blog or documentation site. Runs from a ready starter on one Babashka binary, with no Node.js, npm, Python, JDK, JARs or environment setup, locally or on GitHub Actions. Includes 10 UI languages with decoupled per-article translations on shared permalinks, 7 WCAG-AA themes across 4 colour modes, and self-hosted Pagefind search, Chroma highlighting, KaTeX math and diagram plugins loaded per page with no external CDNs."
     :icon     "icons/clogem-press.png"
     :accent   ["#6BDDB7" "#0A7C5B"]
-    :repo     "https://github.com/EchoJustus/clogem-press"
+    :support  {:url       "https://echojustus.github.io/clogem-support/clogem-press/"
+               :languages {"zh-hant" "https://echojustus.github.io/clogem-support/clogem-press/zh-Hant/"
+                           "zh-hans" "https://echojustus.github.io/clogem-support/clogem-press/zh-Hans/"
+                           "pt"      "https://echojustus.github.io/clogem-support/clogem-press/pt-BR/"
+                           "es"      "https://echojustus.github.io/clogem-support/clogem-press/es-ES/"}}
+    :docs     {:url       "https://cloyez.github.io/clogem-press/"
+               :languages {"zh-hans" "https://cloyez.github.io/clogem-press/zh-Hans/"}}
+    :repo     "https://github.com/Cloyez/clogem-press"
     :license  "EPL-2.0"}
    {:id       "clogem-wmark"
     :name     "clogem-wmark"

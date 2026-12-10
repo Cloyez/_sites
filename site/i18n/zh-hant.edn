@@ -28,6 +28,7 @@
   :later-label           "即將推出"
   :open-source-tag       "開放原始碼 · {license}"
   :links-label           "{name} 的連結"
+  :docs                  "說明文件"
   :source                "GitHub 上的原始碼"
   :get-label             "從 {store} 取得 {app}"
   :download-from         "下載自"
@@ -52,7 +53,7 @@
                    :about    "一款本機優先的工具，用於擷取、搜尋與分析聊天紀錄。"
                    :status   "仍在早期開發階段，原始碼尚未公開。"}
    "clogem-press" {:subtitle "知識庫、部落格與文件"
-                   :about    "一款網站產生器，用於建立知識庫、部落格與文件，內容最多支援五種語言。它在 Babashka 上執行，沒有其他相依套件。"}
+                   :about    "以純 Markdown 建置四種網站形態：知識庫兼部落格、獨立知識庫、免維護目錄樹的單一資料夾部落格，以及說明文件站。搭配初始範本僅需單一 Babashka 執行檔即可運作，無須安裝 Node.js、npm、Python、JDK、JAR 套件或設定環境變數，支援本機發佈與 GitHub Actions 自動部署。內建 10 種介面語言（全站介面與單篇譯文解耦並共用永久連結）、7 套符合 WCAG-AA 的視覺主題與 4 種色彩模式，以及自託管 Pagefind 搜尋、Chroma 程式碼醒目提示、KaTeX 數學公式與圖表外掛，依頁面按需載入且零外部 CDN。"}
    "clogem-wmark" {:subtitle "影片浮水印，開放原始碼核心"
                    :about    "批次為影片加上浮水印，提高以 AI 移除浮水印的成本：會 3D 翻轉的標誌，以及依金鑰排定時間的警告文字。Wmark Pro 所採用的引擎、命令列與網頁介面。"}}}
 

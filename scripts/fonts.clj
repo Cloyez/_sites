@@ -111,7 +111,7 @@
         year     (str (java.time.Year/now))
         pages    (filter (comp :kai? val) (portal/pages sites year languages))]
     (doseq [exe ["pyftsubset" "ttx" "fonttools"]
-            :when (not-any? #(fs/executable? (fs/file % exe)) (fs/exec-paths))]
+            :when (not (fs/which exe))]
       (fail! exe "isn't on PATH: pip install fonttools brotli"))
     (fs/create-dirs out)
     ;; a page no longer in Kai keeps no subsets
@@ -132,10 +132,12 @@
             (str ";; Made by bb fonts (scripts/fonts.clj): don't edit. What each page's\n"
                  ";; subsets of Clogem Kai hold, by page and weight, and the font they\n"
                  ";; were cut from (fonts/README.md).\n"
-                 (with-out-str
-                   (pprint/pprint {:source (-> (select-keys source [:name :version :from :licence])
-                                               (assoc :sha256 (into {} (for [[w f] (:files source)] [w (:sha256 f)]))))
-                                   :pages made}))))
+                 (str/replace
+                  (with-out-str
+                    (pprint/pprint {:source (-> (select-keys source [:name :version :from :licence])
+                                                (assoc :sha256 (into {} (for [[w f] (:files source)] [w (:sha256 f)]))))
+                                    :pages made}))
+                  "\r\n" "\n")))
       (println (str "Wrote " out "/: " (count made) " pages' subsets and subsets.edn")))))
 
 (when (= *file* (System/getProperty "babashka.file"))
