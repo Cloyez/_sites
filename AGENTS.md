@@ -3,4 +3,5 @@
 
 Read `CLAUDE.md` before changing anything here. It holds the rules every
 maintainer of this repository follows, whatever the agent, including how
-a page's footer names the copyright holder.
+a page's footer names the copyright holder and how support pages size
+`<main>` prose blocks.
