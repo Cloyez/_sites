@@ -28,12 +28,12 @@
   :later-label           "Em breve"
   :open-source-tag       "Código aberto · {license}"
   :links-label           "Links de {name}"
-  :docs                  "Documentação"
+  :docs                  "Docs"
   :source                "Código-fonte no GitHub"
   :get-label             "Obtenha o {app} na {store}"
   :download-from         "Baixe na"
-  :features              "Recursos e suporte"
-  :privacy               "Política de privacidade"
+  :features              "Suporte"
+  :privacy               "Privacidade"
   :feedback              "Feedback"
   :in-english            " (em inglês)"
   :browse                "Veja as discussões."
@@ -49,11 +49,10 @@
  {:title "Software central de código aberto"
   :lead  "As ferramentas e bibliotecas que desenvolvemos abertamente. Leia o código, use-o e envie issues e pull requests para cada projeto."
   :projects
-  {"clogem-hstry" {:subtitle "Histórico de conversas"
-                   :about    "Uma ferramenta local-first para capturar, pesquisar e analisar históricos de conversas."
-                   :status   "Em fase inicial de desenvolvimento. O código-fonte ainda não é público."}
+  {"cloview"      {:subtitle "UI nativa poliglota em Clojure"
+                   :about    "Escreva interfaces desktop uma única vez em Clojure (.cljc) como dados e renderize apps nativos reais sem Chromium em JavaFX (Windows, macOS, Linux) ou WPF (.NET, Windows), com 3 sistemas de design, i18n, streaming, gráficos, licenciamento offline e ponte poliglota para Go/R/Python."}
    "clogem-press" {:subtitle "Bases de conhecimento, blogs e documentação"
-                   :about    "Gera quatro formatos de site a partir de Markdown puro: base de conhecimento com blog, base de conhecimento dedicada, blog em pasta única sem árvore de diretórios ou site de documentação. Roda a partir de um modelo pronto em um único binário do Babashka, sem Node.js, npm, Python, JDK, JARs nem configuração de ambiente, localmente ou via GitHub Actions. Traz 10 idiomas de interface com traduções por artigo independentes no mesmo link permanente, 7 temas WCAG-AA em 4 modos de cor e busca Pagefind, realce Chroma, fórmulas KaTeX e plugins de diagramas auto-hospedados por página, sem CDNs externas."}
+                   :about    "Gera uma base de conhecimento, blog, site híbrido ou documentação a partir de Markdown — personalizável por temas, extensível e com troca de tradução por artigo desacoplada da interface do site. Roda em um único binário do Babashka sem dependências, com configuração simples, compatibilidade entre plataformas e builds reprodutíveis feitos para durar."}
    "clogem-wmark" {:subtitle "Marca d'água em vídeos, o núcleo aberto"
                    :about    "Marca d'água em lote para vídeos, que aumenta o custo de removê-la com IA: um logotipo que gira em 3D e textos de aviso em momentos definidos por uma chave. O mecanismo, a linha de comando e a interface web em que o Wmark Pro se baseia."}}}
 

@@ -6,11 +6,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Ask a question
-    url: https://github.com/EchoJustus/clogem-support/discussions/new?category=q-a
+    url: https://github.com/Cloyez/_sites/discussions/new?category=q-a
     about: How to do something, or why an app did what it did.
   - name: Share feedback or an idea
-    url: https://github.com/EchoJustus/clogem-support/discussions/new?category=ideas
+    url: https://github.com/Cloyez/_sites/discussions/new?category=ideas
     about: What works for you, what doesn't, and what you would like next.
   - name: Each app's support page and privacy policy
-    url: https://echojustus.github.io/clogem-support/
+    url: https://cloyez.github.io/_sites/
     about: Contacts, tips for a quick answer, and the privacy policies.

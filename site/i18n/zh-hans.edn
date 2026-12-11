@@ -27,11 +27,11 @@
   :later-label           "即将推出"
   :open-source-tag       "开源 · {license}"
   :links-label           "{name} 的链接"
-  :docs                  "使用文档"
+  :docs                  "文档"
   :source                "GitHub 上的源代码"
   :get-label             "从 {store} 获取 {app}"
   :download-from         "下载自"
-  :features              "功能与支持"
+  :features              "使用支持"
   :privacy               "隐私政策"
   :feedback              "反馈"
   :in-english            "（英文）"
@@ -48,11 +48,10 @@
  {:title "开源核心软件"
   :lead  "我们以开源方式构建的工具和库。欢迎阅读和使用代码，并向各个项目提交 Issue 和 Pull Request。"
   :projects
-  {"clogem-hstry" {:subtitle "聊天记录"
-                   :about    "一款本地优先的工具，用于保存、搜索和分析聊天记录。"
-                   :status   "处于早期开发阶段，源代码尚未公开。"}
+  {"cloview"      {:subtitle "多语言协同的 Clojure 原生桌面界面"
+                   :about    "以纯数据方式用 Clojure（.cljc）编写一次桌面界面，即可在 JavaFX（Windows / macOS / Linux）或 WPF（.NET / Windows）上渲染真正的非 Chromium 原生应用；内置三套设计系统、多语言、流式视图、交互图表、离线授权及 Go/R/Python 多语言桥接。"}
    "clogem-press" {:subtitle "知识库、博客和文档"
-                   :about    "从纯 Markdown 构建四种站点形态：知识库兼博客、独立知识库、免维护目录树的单目录博客，以及文档站。配合初始模板仅需单个 Babashka 可执行文件即可运行，无需安装 Node.js、npm、Python、JDK、JAR 包或配置环境变量，支持本地发布与 GitHub Actions 自动部署。内置 10 种界面语言（站点界面与单篇译文解耦并共享永久链接）、7 套符合 WCAG-AA 的视觉主题与 4 种颜色模式，以及自托管 Pagefind 搜索、Chroma 代码高亮、KaTeX 数学公式与图表插件，按页面按需加载且零外部 CDN。"}
+                   :about    "从 Markdown 构建知识库、博客、混合站点或文档站——支持主题定制与插件扩展，单篇文章译文切换与站点界面语言彼此解耦。仅依赖单个零外部依赖的 Babashka 可执行文件，开箱即用、跨平台兼容，构建结果长期可复现。"}
    "clogem-wmark" {:subtitle "视频水印，开源核心"
                    :about    "批量为视频添加水印，提高用 AI 去除水印的成本：会 3D 翻转的标志，以及按密钥安排时间的警示文字。Wmark Pro 所基于的引擎、命令行和网页界面。"}}}
 

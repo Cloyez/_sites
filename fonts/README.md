@@ -23,8 +23,8 @@ weight, and printable ASCII:
 | Page | Regular | Bold |
 |---|---|---|
 | English | 13 KB | 11 KB |
-| Traditional Chinese | 92 KB | 26 KB |
-| Simplified Chinese | 78 KB | 22 KB |
+| Traditional Chinese | 86 KB | 25 KB |
+| Simplified Chinese | 74 KB | 22 KB |
 | 404 | 17 KB | 10 KB |
 
 ## The source

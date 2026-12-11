@@ -12,7 +12,7 @@ They come from the clogem icon family (`EchoJustus/-sync-logos`):
 |---|---|---|
 | `clogem-wmark.svg` | `wmark/svg/wmark.svg`, the 48-unit master (v2.1; commit `3c18074`) | EPL-2.0, as in clogem-wmark ([`EPL-2.0.txt`](EPL-2.0.txt)) |
 | `clogem-press.png` | `press/png/press-128.png`, the v3 redesign (commit `63b9e5c`, 2026-10-02) | EPL-2.0, as in clogem-press ([`EPL-2.0.txt`](EPL-2.0.txt)) |
-| `clogem-hstry.png` | `hstry/png/hstry-128.png`, the v3 redesign (commit `63b9e5c`, 2026-10-02) | © 2026 EchoJustus, all rights reserved: clogem-hstry has no licence yet |
+| `cloview.png` | `cloview/png/cloview-128.png` | EPL-2.0 OR GPL-2.0-or-later, as in cloview-core ([`EPL-2.0.txt`](EPL-2.0.txt)) |
 
 The PNGs are the 128-pixel renders: the cards show icons at 56 pixels, so
 128 stays sharp on high-density screens (the owner's choice of the PNG

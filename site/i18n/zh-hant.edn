@@ -28,11 +28,11 @@
   :later-label           "即將推出"
   :open-source-tag       "開放原始碼 · {license}"
   :links-label           "{name} 的連結"
-  :docs                  "說明文件"
+  :docs                  "文件"
   :source                "GitHub 上的原始碼"
   :get-label             "從 {store} 取得 {app}"
   :download-from         "下載自"
-  :features              "功能與支援"
+  :features              "使用支援"
   :privacy               "隱私權政策"
   :feedback              "意見回饋"
   :in-english            "（英文）"
@@ -49,11 +49,10 @@
  {:title "開放原始碼核心軟體"
   :lead  "我們以開放原始碼方式打造的工具與函式庫。歡迎閱讀、使用程式碼，並向各個專案提交 Issue 與 Pull Request。"
   :projects
-  {"clogem-hstry" {:subtitle "聊天紀錄"
-                   :about    "一款本機優先的工具，用於擷取、搜尋與分析聊天紀錄。"
-                   :status   "仍在早期開發階段，原始碼尚未公開。"}
+  {"cloview"      {:subtitle "多語言協同的 Clojure 原生桌面介面"
+                   :about    "以純資料方式用 Clojure（.cljc）編寫一次桌面介面，即可在 JavaFX（Windows / macOS / Linux）或 WPF（.NET / Windows）上渲染真正的非 Chromium 原生應用程式；內建三套設計系統、多語言、串流檢視、互動圖表、離線授權及 Go/R/Python 多語言橋接。"}
    "clogem-press" {:subtitle "知識庫、部落格與文件"
-                   :about    "以純 Markdown 建置四種網站形態：知識庫兼部落格、獨立知識庫、免維護目錄樹的單一資料夾部落格，以及說明文件站。搭配初始範本僅需單一 Babashka 執行檔即可運作，無須安裝 Node.js、npm、Python、JDK、JAR 套件或設定環境變數，支援本機發佈與 GitHub Actions 自動部署。內建 10 種介面語言（全站介面與單篇譯文解耦並共用永久連結）、7 套符合 WCAG-AA 的視覺主題與 4 種色彩模式，以及自託管 Pagefind 搜尋、Chroma 程式碼醒目提示、KaTeX 數學公式與圖表外掛，依頁面按需載入且零外部 CDN。"}
+                   :about    "以 Markdown 建置知識庫、部落格、混合網站或說明文件站——支援主題自訂與外掛擴充，單篇文章譯文切換與網站介面語言彼此解耦。僅憑單一零外部相依的 Babashka 執行檔運作，輕鬆上手、跨平台相容，並確保建置結果長期可重現。"}
    "clogem-wmark" {:subtitle "影片浮水印，開放原始碼核心"
                    :about    "批次為影片加上浮水印，提高以 AI 移除浮水印的成本：會 3D 翻轉的標誌，以及依金鑰排定時間的警告文字。Wmark Pro 所採用的引擎、命令列與網頁介面。"}}}
 

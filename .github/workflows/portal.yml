@@ -1,7 +1,7 @@
 # Copyright 2026 EchoJustus. Part of clogem-support.
 # SPDX-License-Identifier: MIT
 #
-# The support hub's front page, https://echojustus.github.io/clogem-support/
+# The support hub's front page, https://cloyez.github.io/_sites/
 #
 # The hub is this repository's gh-pages branch. Each app publishes its own
 # folder there from its own repository (its support and privacy page). This
@@ -68,7 +68,7 @@ jobs:
       group: portal
       cancel-in-progress: false
     env:
-      URL: https://echojustus.github.io/clogem-support/
+      URL: https://cloyez.github.io/_sites/
       # what the front page owns on gh-pages: the root files and the
       # languages' folders (bb test checks it against what bb portal writes)
       OWNED: index.html 404.html .nojekyll zh-hant zh-hans pt es
@@ -124,7 +124,7 @@ jobs:
           set -euo pipefail
           # The live front page, past any cache, against the one just built
           live() {
-            curl -fsS --max-time 20 -o live.html "${URL}?run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$1" 2> /dev/null &&
+            curl -fsSL --max-time 20 -o live.html "${URL}?run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$1" 2> /dev/null &&
               cmp -s live.html _site/index.html
           }
           if live 0; then echo "::notice::$URL is up to date."; exit 0; fi

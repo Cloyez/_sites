@@ -1,7 +1,7 @@
 ;; Copyright 2026 EchoJustus. Part of clogem-support.
 ;; SPDX-License-Identifier: MIT
 (ns portal
-  "The support hub's front page, at https://echojustus.github.io/clogem-support/:
+  "The support hub's front page, at https://cloyez.github.io/_sites/:
 
     bb portal                         writes _site/ (index.html, 404.html, .nojekyll)
     bb portal --site-dir pages        ...listing only the apps published in
@@ -339,8 +339,8 @@
 ;; The look: the clogem family's hues on a quiet ground, light and dark
 
 (def ^:private family
-  "The clogem icon family's colours: wmark's blue, wmark Pro's violet,
-  clogem-press's jade, clogem-hstry's amber."
+  "The clogem icon family's colours (matching the hub's own mark): blue,
+  violet, jade and amber."
   ["#4F80E3" "#7C62E2" "#23A982" "#E5A23A"])
 
 (defn- data-uri [svg]
@@ -432,6 +432,30 @@
        "<path fill=\"currentColor\" d=\"M8 7V6a4 4 0 0 1 8 0v1h2.1c.7 0 1.3.5 1.4 1.2l1 11.4A2.2 2.2 0 0 1 18.3 22H5.7a2.2 2.2 0 0 1-2.2-2.4l1-11.4C4.6 7.5 5.2 7 5.9 7H8Zm2 0h4V6a2 2 0 1 0-4 0v1Zm-1 4a1 1 0 0 0-1 1 4 4 0 0 0 8 0 1 1 0 1 0-2 0 2 2 0 1 1-4 0 1 1 0 0 0-1-1Z\"/>"
        "</svg>"))
 
+(def ^:private ui-icons
+  "Small 16x16 UI icons for card actions, licence metadata and the GitHub
+  corner fold: plain inline SVGs in currentColor."
+  {:support  (str "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">"
+                  "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\">"
+                  "<circle cx=\"8\" cy=\"8\" r=\"6\"/><circle cx=\"8\" cy=\"8\" r=\"2.4\"/>"
+                  "<path d=\"m3.8 3.8 2.5 2.5m3.4 3.4 2.5 2.5m0-8.4-2.5 2.5M6.3 9.7l-2.5 2.5\"/></g></svg>")
+   :docs     (str "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">"
+                  "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\" "
+                  "d=\"M8 4.2c-1.5-1.1-3.6-1.4-5.7-.9v9.1c2.1-.5 4.2-.2 5.7.9m0-9.1c1.5-1.1 3.6-1.4 5.7-.9v9.1c-2.1-.5-4.2-.2-5.7.9m0-9.1v9.1\"/></svg>")
+   :privacy  (str "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">"
+                  "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\" "
+                  "d=\"M8 1.9 2.8 4v3.8c0 3.2 2.2 5.5 5.2 6.5 3-1 5.2-3.3 5.2-6.5V4L8 1.9Z\"/></svg>")
+   :feedback (str "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">"
+                  "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\" "
+                  "d=\"M2.6 3.2h10.8c.7 0 1.2.5 1.2 1.2v6c0 .7-.5 1.2-1.2 1.2H6.5l-3 2.4v-2.4h-.9c-.7 0-1.2-.5-1.2-1.2v-6c0-.7.5-1.2 1.2-1.2Z\"/></svg>")
+   :law      (str "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">"
+                  "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\">"
+                  "<path d=\"M8 2.2v11.3M5.2 13.5h5.6M3.2 4.6h9.6\"/>"
+                  "<path d=\"M3.5 4.6 1.8 8.9h3.4L3.5 4.6Zm9 0-1.7 4.3h3.4l-1.7-4.3Z\"/>"
+                  "<path d=\"M1.8 8.9a1.8 1.8 0 0 0 3.4 0m5.6 0a1.8 1.8 0 0 0 3.4 0\"/></g></svg>")
+   :github   (str "<svg class=\"gh-ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">"
+                  "<path fill=\"currentColor\" d=\"M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z\"/></svg>")})
+
 ;; ---------------------------------------------------------------------------
 ;; The styles
 
@@ -439,23 +463,29 @@
   (str "--bg:#F4F6F9;--glow-1:rgba(79,128,227,.16);--glow-2:rgba(124,98,226,.12);"
        "--surface:#FFFFFF;--surface-2:#EEF1F6;--border:rgba(20,28,45,.11);"
        "--text:#141922;--muted:#525C70;--heading:#0D1220;--link:#2456B0;"
-       "--chip:#E8EEFB;--chip-ink:#1D4C9E;--focus:#2F6FE4;"
-       "--store:#141922;--store-ink:#FFFFFF;--store-hover:#2A3346;"
+       "--chip:#E8EEFB;--chip-ink:#1D4C9E;--chip-border:rgba(36,86,176,.18);--chip-hover:#DCE6FA;"
+       "--focus:#2F6FE4;--store:#141922;--store-ink:#FFFFFF;--store-hover:#2A3346;"
+       "--fold-bg:#E8EDF6;--fold-flap:#F8FAFD;--fold-line:rgba(20,28,45,.12);"
+       "--tip-bg:#141922;--tip-ink:#FFFFFF;"
        "--shadow:0 1px 2px rgba(13,18,32,.05),0 18px 40px -24px rgba(36,86,176,.32)"))
 
 (def ^:private dark
   (str "--bg:#0D1016;--glow-1:rgba(79,128,227,.20);--glow-2:rgba(124,98,226,.18);"
        "--surface:#151A23;--surface-2:#1A202B;--border:rgba(160,175,205,.15);"
        "--text:#E9EDF4;--muted:#A2ABBC;--heading:#F5F7FB;--link:#9FBBFF;"
-       "--chip:rgba(159,187,255,.12);--chip-ink:#B9CCFF;--focus:#9FBBFF;"
-       "--store:#F5F7FB;--store-ink:#0D1220;--store-hover:#DCE4F5;"
+       "--chip:rgba(159,187,255,.12);--chip-ink:#B9CCFF;--chip-border:rgba(159,187,255,.22);--chip-hover:rgba(159,187,255,.20);"
+       "--focus:#9FBBFF;--store:#F5F7FB;--store-ink:#0D1220;--store-hover:#DCE4F5;"
+       "--fold-bg:#222A38;--fold-flap:#1B2230;--fold-line:rgba(160,175,205,.20);"
+       "--tip-bg:#E9EDF4;--tip-ink:#0D1016;"
        "--shadow:0 1px 2px rgba(0,0,0,.35),0 24px 48px -24px rgba(0,0,0,.65)"))
 
 (def ^:private colour-tokens
   "The tokens that fade when the theme changes: registered as colours, so
   the page's glows fade with everything else."
   ["--bg" "--glow-1" "--glow-2" "--surface" "--surface-2" "--border" "--text" "--muted"
-   "--heading" "--link" "--chip" "--chip-ink" "--focus" "--store" "--store-ink" "--store-hover"])
+   "--heading" "--link" "--chip" "--chip-ink" "--chip-border" "--chip-hover" "--focus"
+   "--store" "--store-ink" "--store-hover"
+   "--fold-bg" "--fold-flap" "--fold-line" "--tip-bg" "--tip-ink"])
 
 (def ^:private latin-text
   "\"Segoe UI Variable Text\",\"Segoe UI\",system-ui,-apple-system,BlinkMacSystemFont,Roboto,\"Helvetica Neue\",Arial")
@@ -539,6 +569,7 @@
      "a:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:.45rem}"
      (str "h1,h2,h3{font-family:" display-stack ";color:var(--heading)}")
      (str ".eyebrow,.chip,.store strong{font-family:" sans-stack "}")
+     (str ".license-code,.lang-tag{font-family:" sans-stack "}")
      ;; the header
      ".hero{display:grid;gap:1.4rem}"
      ".top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem}"
@@ -582,10 +613,11 @@
      (str ".rule{width:min(11rem,40%);height:3px;border-radius:3px;background:linear-gradient(90deg,"
           (str/join "," family) ")}")
      ".lead{margin:0;max-width:40rem;font-size:1.15rem;color:var(--muted)}"
-     ".jump{display:flex;flex-wrap:wrap;gap:.6rem}"
-     (str ".jump a{display:inline-block;padding:.5rem 1.05rem;border-radius:999px;border:1px solid var(--border);"
-          "background:var(--surface);color:var(--text);font-weight:600;font-size:.92rem;text-decoration:none;box-shadow:var(--shadow)}")
-     ".jump a:hover{border-color:var(--focus)}"
+     ".jump{display:flex;flex-wrap:wrap;gap:.5rem}"
+     (str ".jump a{display:inline-flex;align-items:center;padding:.38rem .9rem;border-radius:999px;border:1px solid var(--border);"
+          "background:var(--surface);color:var(--text);font-weight:600;font-size:.88rem;line-height:1.35;text-decoration:none;"
+          "transition:border-color .18s ease,background-color .18s ease,color .18s ease}")
+     ".jump a:hover{border-color:var(--focus);background:var(--surface-2)}"
      ;; the sections
      "main{display:grid;gap:clamp(3.25rem,8vw,5rem);margin-top:clamp(3rem,7vw,4.5rem)}"
      "section{scroll-margin-top:1.5rem}"
@@ -599,24 +631,66 @@
      ".projects{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}"
      ".channels{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}"
      (str ".app,.project{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;grid-auto-rows:min-content;gap:.35rem 1.1rem;align-items:start;"
-          "padding:1.75rem 1.6rem 1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:1.25rem;box-shadow:var(--shadow)}")
+          "padding:1.65rem 1.55rem 1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:1.25rem;box-shadow:var(--shadow)}")
+     ".project{grid-template-rows:auto auto 1fr auto;padding-bottom:1.05rem}"
      ".app::before,.project::before{content:\"\";position:absolute;inset:0 0 auto 0;height:4px}"
      ".app-icon{grid-row:span 2;width:4rem;height:4rem;display:block}"
      ".project .app-icon{width:3.5rem;height:3.5rem}"
      ".app-icon.plain{border-radius:1rem;background:var(--surface-2);border:1px solid var(--border)}"
      ".app h3,.project h3{margin:.15rem 0 0;font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere}"
-     ".app .sub,.project .sub{margin:0;color:var(--muted);font-size:.98rem}"
-     ".app .about,.project .about{grid-column:1 / -1;margin:.6rem 0 0}"
-     ".project{grid-template-rows:auto auto 1fr auto}"
-     (str ".tag{grid-column:1 / -1;justify-self:start;margin-top:.7rem;padding:.25rem .65rem;border-radius:999px;"
-          "background:var(--chip);color:var(--chip-ink);font-size:.78rem;font-weight:650}")
-     (str ".status{grid-column:1 / -1;margin:.9rem 0 0;padding:.6rem .85rem;border:1.5px dashed var(--border);border-radius:.8rem;"
-          "color:var(--muted);font-size:.92rem}")
-     ".links{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem}"
-     (str ".links a{display:inline-block;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--border);"
-          "background:var(--surface-2);color:var(--text);font-weight:600;font-size:.92rem;text-decoration:none}")
-     ".links a:hover{border-color:var(--focus)}"
-     ".links a.primary{background:var(--chip);color:var(--chip-ink);border-color:transparent}"
+     ".app .sub,.project .sub{margin:0;color:var(--muted);font-size:.96rem;line-height:1.4}"
+     ".app .about,.project .about{grid-column:1 / -1;margin:.65rem 0 0;font-size:.98rem;line-height:1.65}"
+     ".card-lower{grid-column:1 / -1;display:grid;gap:.85rem;margin-top:1rem}"
+     (str ".status{grid-column:1 / -1;margin:.9rem 0 0;padding:.55rem .8rem;border:1.5px dashed var(--border);border-radius:.7rem;"
+          "color:var(--muted);font-size:.88rem}")
+     ;; compact, uniform card actions
+     ".links{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.95rem}"
+     ".card-lower .links{margin-top:0}"
+     (str ".links a{display:inline-flex;align-items:center;gap:.38rem;padding:.34rem .72rem;border-radius:.55rem;border:1px solid var(--border);"
+          "background:transparent;color:var(--text);font-weight:600;font-size:.84rem;line-height:1.3;text-decoration:none;"
+          "transition:border-color .18s ease,background-color .18s ease,color .18s ease}")
+     ".links a:hover{border-color:var(--focus);background:var(--surface-2);color:var(--heading)}"
+     ".links a.primary{background:var(--chip);color:var(--chip-ink);border-color:var(--chip-border)}"
+     ".links a.primary:hover{background:var(--chip-hover);border-color:var(--focus);color:var(--chip-ink)}"
+     ".links a .ico{flex:none;width:.88rem;height:.88rem;opacity:.82}"
+     (str ".lang-tag{display:inline-block;margin-left:.08rem;padding:.05rem .28rem;border-radius:.26rem;border:1px solid var(--border);"
+          "background:var(--surface-2);color:var(--muted);font-size:.64rem;font-weight:700;letter-spacing:.04em;line-height:1.25}")
+     ".links a.primary .lang-tag{background:var(--surface);border-color:var(--chip-border);color:var(--chip-ink)}"
+     ;; quiet GitHub-style footer row for open-source licence metadata
+     (str ".card-foot{display:flex;align-items:center;min-height:2.15rem;padding:.9rem 2.9rem 0 0;"
+          "border-top:1px solid var(--border)}")
+     (str ".license{position:relative;display:inline-flex;align-items:center;gap:.34rem;padding:.15rem .35rem .15rem .1rem;"
+          "margin-left:-.1rem;border-radius:.38rem;color:var(--muted);font-size:.78rem;line-height:1.3;cursor:default;"
+          "transition:color .18s ease,background-color .18s ease}")
+     ".license:hover,.license:focus-visible{color:var(--text);background:var(--surface-2);outline:none}"
+     ".license:focus-visible{box-shadow:0 0 0 2px var(--focus)}"
+     ".license .ico{flex:none;width:.88rem;height:.88rem;opacity:.82}"
+     ".license-code{font-size:.74rem;font-weight:600;letter-spacing:.01em}"
+     ;; pure-CSS tooltips for licence & GitHub corner
+     (str ".tip{position:absolute;z-index:8;pointer-events:none;opacity:0;transform:translateY(3px);"
+          "padding:.34rem .62rem;border-radius:.45rem;background:var(--tip-bg);color:var(--tip-ink);"
+          "font-size:.74rem;font-weight:600;line-height:1.35;white-space:nowrap;"
+          "box-shadow:0 8px 20px -8px rgba(0,0,0,.35);transition:opacity .16s ease,transform .16s ease}")
+     ".license .tip{left:0;bottom:calc(100% + .45rem);width:max-content;max-width:14.5rem;white-space:normal}"
+     ".license:hover .tip,.license:focus-visible .tip{opacity:1;transform:translateY(0)}"
+     ;; bottom-right folded page corner for GitHub source
+     (str ".repo-corner{position:absolute;right:0;bottom:0;z-index:2;width:2.75rem;height:2.75rem;color:var(--muted);text-decoration:none;"
+          "transition:width .22s cubic-bezier(.22,1,.36,1),height .22s cubic-bezier(.22,1,.36,1),color .18s ease}")
+     (str ".repo-corner::after{content:\"\";position:absolute;inset:0;background:var(--fold-bg);"
+          "clip-path:polygon(100% 0,100% 100%,0 100%);transition:background-color .2s ease}")
+     (str ".repo-corner::before{content:\"\";position:absolute;inset:0;z-index:1;"
+          "background:linear-gradient(135deg,var(--fold-flap) 48.5%,var(--fold-line) 50%,transparent 50.8%);"
+          "border-top-left-radius:.55rem;filter:drop-shadow(-1px -1px 2px rgba(13,18,32,.10));"
+          "transition:filter .2s ease}")
+     (str ".repo-corner .gh-ico{position:absolute;right:.4rem;bottom:.38rem;z-index:2;width:.95rem;height:.95rem;"
+          "transition:transform .22s cubic-bezier(.22,1,.36,1)}")
+     ".repo-corner .tip{right:calc(100% + .38rem);bottom:.82rem;transform:translateX(4px)}"
+     ".repo-corner:hover,.repo-corner:focus-visible{width:3.05rem;height:3.05rem;color:var(--store-ink);outline:none}"
+     ".repo-corner:hover::after,.repo-corner:focus-visible::after{background:var(--store)}"
+     ".repo-corner:hover::before,.repo-corner:focus-visible::before{filter:drop-shadow(-2px -2px 4px rgba(13,18,32,.18))}"
+     ".repo-corner:hover .gh-ico,.repo-corner:focus-visible .gh-ico{transform:translate(-.07rem,-.07rem) scale(1.06)}"
+     ".repo-corner:hover .tip,.repo-corner:focus-visible .tip{opacity:1;transform:translateX(0)}"
+     ".repo-corner:focus-visible{box-shadow:inset 0 0 0 2.5px var(--focus)}"
      ;; where to get an app
      ".get{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.1rem}"
      (str ".store{display:inline-flex;align-items:center;gap:.7rem;min-height:3.25rem;padding:.55rem 1.3rem .55rem 1rem;border-radius:.9rem;"
@@ -639,9 +713,10 @@
           "font-size:.72rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}")
      ".channel h3{margin:.15rem 0 0;font-size:1.1rem;line-height:1.3}"
      ".channel p{margin:0 0 .75rem;color:var(--muted)}"
-     (str ".button{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1.05rem;"
-          "border-radius:999px;background:var(--chip);color:var(--chip-ink);font-weight:650;font-size:.95rem;text-decoration:none}")
-     ".button:hover{background:var(--focus);color:var(--surface)}"
+     (str ".button{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:.45rem;padding:.44rem .9rem;"
+          "border-radius:.6rem;border:1px solid var(--chip-border);background:var(--chip);color:var(--chip-ink);font-weight:650;font-size:.88rem;line-height:1.3;text-decoration:none;"
+          "transition:background-color .18s ease,border-color .18s ease,color .18s ease}")
+     ".button:hover{background:var(--focus);border-color:var(--focus);color:var(--surface)}"
      ".button span{transition:transform .2s ease}"
      ".button:hover span{transform:translateX(3px)}"
      ".fine{margin:1.25rem 0 0;font-size:.95rem;color:var(--muted)}"
@@ -657,9 +732,9 @@
      (str "footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.5rem;margin-top:clamp(3.5rem,9vw,5.5rem);"
           "padding-top:1.4rem;border-top:1px solid var(--border);font-size:.88rem;color:var(--muted)}")
      "footer p{margin:0}"
-     "@media (prefers-reduced-motion:reduce){:root,.theme label,.store,.button span,.langs .chevron{transition:none}.store:hover,.button:hover span{transform:none}}"
+     "@media (prefers-reduced-motion:reduce){:root,.theme label,.store,.button,.button span,.langs .chevron,.jump a,.links a,.license,.tip,.repo-corner,.repo-corner::before,.repo-corner::after,.repo-corner .gh-ico{transition:none}.store:hover,.button:hover span,.repo-corner:hover .gh-ico,.repo-corner:focus-visible .gh-ico{transform:none}}"
      (str "@media print{:root{--bg:#fff;--surface:#fff;--surface-2:#fff;--text:#000;--muted:#333;--heading:#000;--link:#000;--border:#bbb;--shadow:none}"
-          "body{background:#fff}.app::before,.project::before,.jump,.theme,.langs{display:none}}")]
+          "body{background:#fff}.app::before,.project::before,.tip,.repo-corner::before,.repo-corner::after,.jump,.theme,.langs{display:none}}")]
     (for [{:keys [folder accent]} apps]
       (format ".app-%s::before{background:linear-gradient(90deg,%s,%s)}" folder (first accent) (second accent)))
     (for [{:keys [id accent]} projects]
@@ -795,15 +870,42 @@
 (defn- mailto [email subject]
   (str "mailto:" email "?subject=" (str/replace (URLEncoder/encode ^String subject "UTF-8") "+" "%20")))
 
+(defn- license-meta
+  "GitHub-style compact licence label and descriptive hover text from an
+  SPDX expression."
+  [ui license]
+  (let [[short full]
+        (case license
+          "EPL-2.0"                     ["EPL-2.0" "EPL-2.0 — Eclipse Public License 2.0"]
+          "EPL-2.0 OR GPL-2.0-or-later" ["EPL-2.0 / GPL-2.0+" "EPL-2.0 OR GPL-2.0-or-later"]
+          [license license])]
+    {:short short
+     :tip   (fill (:open-source-tag ui) {:license full})}))
+
+(defn- action-link
+  "A compact card action button with a small icon, and a compact EN badge
+  when falling back to English from another language (with the full
+  localized note for screen readers)."
+  [ui primary? icon-key attrs label in-english?]
+  [(if primary? :a.primary :a)
+   (cond-> attrs in-english? (assoc :hreflang "en"))
+   (h/raw (ui-icons icon-key))
+   [:span label]
+   (when in-english?
+     (list [:span.lang-tag {:aria-hidden "true"} "EN"]
+           [:span.sr (:in-english ui)]))])
+
 (defn- project-link
   "A project's link (its :support page or its :docs) in `current`'s language
   when :languages names one, else its English :url: from a page in another
-  language, that says so (:in-english) and carries hreflang."
-  [ui english? current label {:keys [url languages]}]
+  language, that carries hreflang and an EN marker."
+  [english? current icon-key label {:keys [url languages]}]
   (let [own         (when-not english? (get languages (:id current)))
         in-english? (not (or english? (some? own)))]
-    {:attrs (cond-> {:href (or own url)} in-english? (assoc :hreflang "en"))
-     :text  (str label (when in-english? (:in-english ui)))}))
+    {:icon        icon-key
+     :attrs       {:href (or own url)}
+     :label       label
+     :in-english? in-english?}))
 
 (defn- project-card [ui english? current {:keys [id name subtitle about icon-uri support docs repo license status]}]
   [:article {:class (str "project project-" id)}
@@ -813,26 +915,34 @@
    [:p.about about]
    (if repo
      (let [links (keep identity
-                       [(when support (project-link ui english? current (:features ui) support))
-                        (when docs    (project-link ui english? current (:docs ui) docs))
-                        {:attrs {:href repo} :text (:source ui)}])]
+                       [(when support (project-link english? current :support (:features ui) support))
+                        (when docs    (project-link english? current :docs (:docs ui) docs))])
+           {:keys [short tip]} (license-meta ui license)]
        (list
-        [:span.tag (fill (:open-source-tag ui) {:license license})]
-        [:nav.links {:aria-label (fill (:links-label ui) {:name name})}
-         (map-indexed (fn [i {:keys [attrs text]}]
-                        [(if (zero? i) :a.primary :a) attrs text])
-                      links)]))
+        [:div.card-lower
+         (when (seq links)
+           [:nav.links {:aria-label (fill (:links-label ui) {:name name})}
+            (map-indexed (fn [i {:keys [icon attrs label in-english?]}]
+                           (action-link ui (zero? i) icon attrs label in-english?))
+                         links)])
+         [:div.card-foot
+          [:span.license {:tabindex "0" :aria-label tip}
+           (h/raw (:law ui-icons))
+           [:span.license-code short]
+           [:span.tip {:aria-hidden "true"} tip]]]]
+        [:a.repo-corner {:href repo :aria-label (str name " — " (:source ui))}
+         (h/raw (:github ui-icons))
+         [:span.tip {:aria-hidden "true"} (:source ui)]]))
      [:p.status status])])
 
 (defn- app-card
   "An app's card, its links to its page in `current`'s language when it
   has one (published-apps' :languages), else in English: from a page in
-  another language, those say so (:in-english) and carry hreflang."
+  another language, those carry hreflang and an EN marker."
   [ui base english? current {:keys [folder name subtitle about icon store languages]}]
-  (let [own?       (and (not english?) (contains? languages (:id current)))
-        page       (str folder "/" (when own? (str (:id current) "/")))
-        to-english (fn [attrs] (cond-> attrs (not (or english? own?)) (assoc :hreflang "en")))
-        marker     (if own? "" (:in-english ui))]
+  (let [own?        (and (not english?) (contains? languages (:id current)))
+        page        (str folder "/" (when own? (str (:id current) "/")))
+        in-english? (not (or english? own?))]
     [:article {:class (str "app app-" folder)}
      (if icon
        [:img.app-icon {:src icon :alt "" :width "64" :height "64"}]
@@ -847,9 +957,9 @@
          [:span [:small (:download-from ui)] [:strong (:name store)]]]
         [:span.store-note (:note store)]])
      [:nav.links {:aria-label (fill (:links-label ui) {:name name})}
-      [:a.primary (to-english {:href (href base page)}) (str (:features ui) marker)]
-      [:a (to-english {:href (href base (str page "#privacy"))}) (str (:privacy ui) marker)]
-      [:a {:href "#feedback"} (:feedback ui)]]]))
+      (action-link ui true :support {:href (href base page)} (:features ui) in-english?)
+      (action-link ui false :privacy {:href (href base (str page "#privacy"))} (:privacy ui) in-english?)
+      (action-link ui false :feedback {:href "#feedback"} (:feedback ui) false)]]))
 
 (defn index-body
   "The front page's <body> in the language `current`, from `site` in its
@@ -973,14 +1083,15 @@
 ;; The text, by the face it is set in (for bb fonts and the tests)
 
 (def ^:private heavy-classes
-  "Classes set at weight 700, in the sans: no subset needed."
-  #{"eyebrow" "chip"})
+  "Classes set in the sans (heavy labels and compact technical tags): no
+  Kai subset needed."
+  #{"eyebrow" "chip" "license-code" "lang-tag"})
 
 (def ^:private semibold-classes
   "Classes whose text is set at 600 or 650: Clogem Kai's bold. (The
-  switcher's labels, the links and buttons, the licence tag, the business
+  switcher's labels, the links and buttons, tooltips, the business
   address.)"
-  #{"jump" "links" "button" "theme" "tag" "go"})
+  #{"jump" "links" "button" "theme" "tip" "go"})
 
 (defn- tag-parts
   "A hiccup tag's name and its classes: :a.primary -> [:a #{\"primary\"}]."

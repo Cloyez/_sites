@@ -357,9 +357,14 @@
           (is (resolves? out pages page href)))))
     (testing "an app's page is in English: from another language, its links say so"
       (let [pt (slurp (fs/file out "pt" "index.html"))]
-        (is (str/includes? pt (str "<a class=\"primary\" href=\"../wmark-pro/\" hreflang=\"en\">"
-                                   (esc (get-in translations ["pt" :ui :features])) (esc (get-in translations ["pt" :ui :in-english])) "</a>")))
-        (is (str/includes? (slurp (fs/file out "index.html")) "<a class=\"primary\" href=\"wmark-pro/\">Features &amp; support</a>"))))))
+        (is (re-find (re-pattern (str "<a class=\"primary\" href=\"../wmark-pro/\" hreflang=\"en\">.*<span>"
+                                      (java.util.regex.Pattern/quote (esc (get-in translations ["pt" :ui :features])))
+                                      "</span><span aria-hidden=\"true\" class=\"lang-tag\">EN</span><span class=\"sr\">"
+                                      (java.util.regex.Pattern/quote (esc (get-in translations ["pt" :ui :in-english])))
+                                      "</span></a>"))
+                     pt))
+        (is (re-find #"<a class=\"primary\" href=\"wmark-pro/\">.*<span>Support</span></a>"
+                     (slurp (fs/file out "index.html"))))))))
 
 (deftest an-app-page-in-the-readers-language-is-linked-as-it-is
   ;; Wmark Pro's page in five languages (2026-10-26): each language's card
@@ -374,14 +379,22 @@
     (testing "Traditional Chinese: the app's own Traditional Chinese page, not marked as English"
       (let [wmark-card (second (re-find #"(?s)<article class=\"app app-wmark-pro\">(.*?)</article>" (page "zh-hant")))]
         (is (some? wmark-card))
-        (is (str/includes? wmark-card (str "<a class=\"primary\" href=\"../wmark-pro/zh-hant/\">" (esc (:features (ui "zh-hant"))) "</a>")))
-        (is (str/includes? wmark-card (str "<a href=\"../wmark-pro/zh-hant/#privacy\">" (esc (:privacy (ui "zh-hant"))) "</a>")))
+        (is (re-find (re-pattern (str "<a class=\"primary\" href=\"../wmark-pro/zh-hant/\">.*<span>"
+                                      (java.util.regex.Pattern/quote (esc (:features (ui "zh-hant")))) "</span></a>"))
+                     wmark-card))
+        (is (re-find (re-pattern (str "<a href=\"../wmark-pro/zh-hant/#privacy\">.*<span>"
+                                      (java.util.regex.Pattern/quote (esc (:privacy (ui "zh-hant")))) "</span></a>"))
+                     wmark-card))
         (is (not (str/includes? wmark-card (:in-english (ui "zh-hant")))))))
     (testing "a language the app's page isn't in yet: its English page, marked"
-      (is (str/includes? (page "pt") (str "<a class=\"primary\" href=\"../wmark-pro/\" hreflang=\"en\">"
-                                          (esc (:features (ui "pt"))) (esc (:in-english (ui "pt"))) "</a>"))))
+      (is (re-find (re-pattern (str "<a class=\"primary\" href=\"../wmark-pro/\" hreflang=\"en\">.*<span>"
+                                    (java.util.regex.Pattern/quote (esc (:features (ui "pt"))))
+                                    "</span><span aria-hidden=\"true\" class=\"lang-tag\">EN</span><span class=\"sr\">"
+                                    (java.util.regex.Pattern/quote (esc (:in-english (ui "pt")))) "</span></a>"))
+                   (page "pt"))))
     (testing "English: the root page, as before"
-      (is (str/includes? (slurp (fs/file out "index.html")) "<a class=\"primary\" href=\"wmark-pro/\">Features &amp; support</a>")))))
+      (is (re-find #"<a class=\"primary\" href=\"wmark-pro/\">.*<span>Support</span></a>"
+                   (slurp (fs/file out "index.html")))))))
 
 (deftest a-project-links-its-support-page-its-docs-and-its-source
   (let [pages (temp-dir)
@@ -389,49 +402,61 @@
         {:keys [exit said] built :pages} (portal! pages)
         card  (fn [html id]
                 (second (re-find (re-pattern (str "(?s)<article class=\"project project-" id "\">(.*?)</article>")) html)))
-        ui    (fn [id] (if (= id "en") (:ui site) (get-in translations [id :ui])))]
+        ui    (fn [id] (if (= id "en") (:ui site) (get-in translations [id :ui])))
+        has-action? (fn [c primary? href label in-english? en-note]
+                      (boolean
+                       (re-find (re-pattern
+                                 (str "<a" (when primary? " class=\"primary\"")
+                                      " href=\"" (java.util.regex.Pattern/quote href) "\""
+                                      (when in-english? " hreflang=\"en\"")
+                                      ">.*?<span>" (java.util.regex.Pattern/quote (esc label)) "</span>"
+                                      (when in-english?
+                                        (str "<span aria-hidden=\"true\" class=\"lang-tag\">EN</span><span class=\"sr\">"
+                                             (java.util.regex.Pattern/quote (esc en-note)) "</span>"))
+                                      "</a>"))
+                                c)))]
     (is (zero? exit) said)
-    (testing "clogem-press: support first (in all five languages), then docs (English or zh-Hans), then source on Cloyez/clogem-press"
+    (testing "clogem-press: support first (in all five languages), then docs (English or zh-Hans), plus GitHub folded corner and licence metadata"
       (doseq [[id support-url docs-url docs-english?]
-              [["en"      "https://echojustus.github.io/clogem-support/clogem-press/"         "https://cloyez.github.io/clogem-press/"         false]
-               ["zh-hant" "https://echojustus.github.io/clogem-support/clogem-press/zh-Hant/" "https://cloyez.github.io/clogem-press/"         true]
-               ["zh-hans" "https://echojustus.github.io/clogem-support/clogem-press/zh-Hans/" "https://cloyez.github.io/clogem-press/zh-Hans/" false]
-               ["pt"      "https://echojustus.github.io/clogem-support/clogem-press/pt-BR/"   "https://cloyez.github.io/clogem-press/"         true]
-               ["es"      "https://echojustus.github.io/clogem-support/clogem-press/es-ES/"   "https://cloyez.github.io/clogem-press/"         true]]
-              :let [c  (card (built id) "clogem-press")
-                    u  (ui id)
-                    s1 (str "<a class=\"primary\" href=\"" support-url "\">" (esc (:features u)) "</a>")
-                    s2 (if docs-english?
-                         (str "<a href=\"" docs-url "\" hreflang=\"en\">" (esc (:docs u)) (esc (:in-english u)) "</a>")
-                         (str "<a href=\"" docs-url "\">" (esc (:docs u)) "</a>"))
-                    s3 (str "<a href=\"https://github.com/Cloyez/clogem-press\">" (esc (:source u)) "</a>")]]
+              [["en"      "https://cloyez.github.io/_sites/clogem-press/"         "https://cloyez.github.io/clogem-press/"         false]
+               ["zh-hant" "https://cloyez.github.io/_sites/clogem-press/zh-Hant/" "https://cloyez.github.io/clogem-press/"         true]
+               ["zh-hans" "https://cloyez.github.io/_sites/clogem-press/zh-Hans/" "https://cloyez.github.io/clogem-press/zh-Hans/" false]
+               ["pt"      "https://cloyez.github.io/_sites/clogem-press/pt-BR/"   "https://cloyez.github.io/clogem-press/"         true]
+               ["es"      "https://cloyez.github.io/_sites/clogem-press/es-ES/"   "https://cloyez.github.io/clogem-press/"         true]]
+              :let [c (card (built id) "clogem-press")
+                    u (ui id)]]
         (testing id
           (is (some? c))
-          (is (str/includes? c s1) "support page is the primary pill, never marked as English when translated")
-          (is (str/includes? c s2) "docs link carries hreflang and (:in-english) only when falling back to English")
-          (is (str/includes? c s3) "source link is the third pill")
-          (is (< (str/index-of c s1) (str/index-of c s2) (str/index-of c s3)) "pill order: support, docs, source")))
-      (testing "clogem-wmark has neither :support nor :docs, so its :repo stays the primary pill"
+          (is (has-action? c true support-url (:features u) false (:in-english u))
+              "support page is the primary action, never marked as English when translated")
+          (is (has-action? c false docs-url (:docs u) docs-english? (:in-english u))
+              "docs link carries hreflang and EN badge only when falling back to English")
+          (is (< (str/index-of c support-url) (str/index-of c docs-url)) "action order: support, then docs")
+          (is (str/includes? c "<span class=\"license-code\">EPL-2.0</span>") "compact GitHub-style licence label")
+          (is (str/includes? c "class=\"repo-corner\"") "GitHub source sits in the bottom-right folded corner")
+          (is (str/includes? c "href=\"https://github.com/Cloyez/clogem-press\"")))))
+      (testing "cloview and clogem-wmark link their GitHub repos via the folded corner with no redundant action row"
         (doseq [{:keys [id]} languages
-                :let [c (card (built id) "clogem-wmark")
+                [proj repo short-lic] [["cloview" "https://github.com/Cloyez/cloview-core" "EPL-2.0 / GPL-2.0+"]
+                                       ["clogem-wmark" "https://github.com/EchoJustus/clogem-wmark" "EPL-2.0"]]
+                :let [c (card (built id) proj)
                       u (ui id)]]
-          (is (str/includes? c (str "<a class=\"primary\" href=\"https://github.com/EchoJustus/clogem-wmark\">" (esc (:source u)) "</a>")) id))))
-    (testing "without :support, :docs becomes the primary pill; an untranslated :support falls back to English"
+          (is (not (str/includes? c "<nav class=\"links\"")) (str proj " " id))
+          (is (str/includes? c (str "<span class=\"license-code\">" short-lic "</span>")) (str proj " " id))
+          (is (str/includes? c (str "href=\"" repo "\"")) (str proj " " id))
+          (is (str/includes? c (esc (:source u))) (str proj " " id))))
+    (testing "without :support, :docs becomes the primary action; an untranslated :support falls back to English"
       (let [{:keys [exit] alt :pages}
             (portal! pages "--config"
                      (config! #(-> %
                                    (update-in [:open-source :projects 1] dissoc :support)
                                    (assoc-in [:open-source :projects 2 :support]
-                                             {:url "https://echojustus.github.io/clogem-support/clogem-wmark/"}))))]
+                                             {:url "https://cloyez.github.io/_sites/clogem-wmark/"}))))]
         (is (zero? exit))
-        (is (str/includes? (card (alt "en") "clogem-press")
-                           "<a class=\"primary\" href=\"https://cloyez.github.io/clogem-press/\">Documentation</a>"))
-        (is (str/includes? (card (alt "zh-hans") "clogem-press")
-                           "<a class=\"primary\" href=\"https://cloyez.github.io/clogem-press/zh-Hans/\">使用文档</a>"))
-        (is (str/includes? (card (alt "pt") "clogem-press")
-                           "<a class=\"primary\" href=\"https://cloyez.github.io/clogem-press/\" hreflang=\"en\">Documentação (em inglês)</a>"))
-        (is (str/includes? (card (alt "pt") "clogem-wmark")
-                           "<a class=\"primary\" href=\"https://echojustus.github.io/clogem-support/clogem-wmark/\" hreflang=\"en\">Recursos e suporte (em inglês)</a>"))))
+        (is (has-action? (card (alt "en") "clogem-press") true "https://cloyez.github.io/clogem-press/" "Docs" false ""))
+        (is (has-action? (card (alt "zh-hans") "clogem-press") true "https://cloyez.github.io/clogem-press/zh-Hans/" "文档" false ""))
+        (is (has-action? (card (alt "pt") "clogem-press") true "https://cloyez.github.io/clogem-press/" "Docs" true " (em inglês)"))
+        (is (has-action? (card (alt "pt") "clogem-wmark") true "https://cloyez.github.io/_sites/clogem-wmark/" "Suporte" true " (em inglês)"))))
     (testing "check-site rejects malformed :support and :docs maps"
       (doseq [[what f problem]
               [["non-map :docs"          #(assoc-in % [:open-source :projects 1 :docs] "https://cloyez.github.io/clogem-press/")
@@ -450,9 +475,9 @@
                 "its :docs :languages must map other language :ids to https addresses"]
                ["non-map :languages"     #(assoc-in % [:open-source :projects 1 :docs :languages] ["zh-hans"])
                 "its :docs :languages must map other language :ids to https addresses"]
-               ["http :support :url"     #(assoc-in % [:open-source :projects 1 :support :url] "http://echojustus.github.io/clogem-support/clogem-press/")
+               ["http :support :url"     #(assoc-in % [:open-source :projects 1 :support :url] "http://cloyez.github.io/_sites/clogem-press/")
                 "its :support needs an https :url"]
-               ["unknown :support lang"  #(assoc-in % [:open-source :projects 1 :support :languages "de"] "https://echojustus.github.io/clogem-support/clogem-press/de/")
+               ["unknown :support lang"  #(assoc-in % [:open-source :projects 1 :support :languages "de"] "https://cloyez.github.io/_sites/clogem-press/de/")
                 "its :support :languages must map other language :ids to https addresses"]]]
         (testing what
           (let [problems (portal/check-site (f site))]
@@ -580,20 +605,20 @@
 (deftest site-edn-is-checked-and-its-words-escaped
   (let [pages (temp-dir)
         _     (app-page! pages "wmark-pro" wmark-pro-head)]
-    (doseq [[problem f] {":url must be https"            #(assoc % :url "http://echojustus.github.io/clogem-support/")
+    (doseq [[problem f] {":url must be https"            #(assoc % :url "http://cloyez.github.io/_sites/")
                          ":feedback's :repo must be"     #(assoc-in % [:feedback :repo] "javascript:alert(1)")
                          "a :discussion (a category's"   #(assoc-in % [:feedback :channels 0 :issue-form] "bug-report.yml")
                          "its :discussion must be"       #(assoc-in % [:feedback :channels 0 :discussion] "Q&A")
                          "its :issue-form must be"       #(assoc-in % [:feedback :channels 2 :issue-form] "../x.yml")
                          "its :store needs"              #(assoc-in % [:apps 0 :store :url] "http://apps.microsoft.com/")
                          ":commercial needs"             #(update % :commercial dissoc :note)
-                         "it needs a :repo (its source)" #(assoc-in % [:open-source :projects 0 :repo] "https://github.com/EchoJustus/clogem-hstry")
+                         "it needs a :repo (its source)" #(assoc-in % [:open-source :projects 0 :status] "Not public yet.")
                          "its :repo must be a GitHub"    #(assoc-in % [:open-source :projects 1 :repo] "https://example.com/clogem-press")
                          "it names its :license"         #(update-in % [:open-source :projects 1] dissoc :license)
                          "its :docs needs an https :url" #(assoc-in % [:open-source :projects 1 :docs :url] "http://cloyez.github.io/clogem-press/")
                          "its :docs :languages must map" #(assoc-in % [:open-source :projects 1 :docs :languages "en"] "https://cloyez.github.io/clogem-press/")
                          "its :support needs an https"   #(assoc-in % [:open-source :projects 1 :support :url] "   ")
-                         "its :support :languages must"  #(assoc-in % [:open-source :projects 1 :support :languages "fr"] "https://echojustus.github.io/clogem-support/clogem-press/fr/")
+                         "its :support :languages must"  #(assoc-in % [:open-source :projects 1 :support :languages "fr"] "https://cloyez.github.io/_sites/clogem-press/fr/")
                          "its :icon must be an .svg or"  #(assoc-in % [:open-source :projects 2 :icon] "../../etc/passwd")
                          "own :id"                       #(update-in % [:open-source :projects] (fn [ps] (conj ps (first ps))))
                          "at least one project"          #(assoc-in % [:open-source :projects] [])
@@ -631,8 +656,8 @@
       (if (str/ends-with? icon ".png")
         (is (nil? (portal/png-problem (fs/read-all-bytes icon))) id)
         (is (nil? (portal/icon-problem (slurp icon))) id))))
-  (testing "the redesigned icons (v3) are the PNGs, for clogem-hstry and clogem-press"
-    (is (= {"clogem-hstry" "icons/clogem-hstry.png" "clogem-press" "icons/clogem-press.png"}
+  (testing "the PNG icons are for cloview and clogem-press"
+    (is (= {"cloview" "icons/cloview.png" "clogem-press" "icons/clogem-press.png"}
            (into {} (for [{:keys [id icon]} (get-in site [:open-source :projects]) :when (str/ends-with? icon ".png")] [id icon])))))
   (testing "what makes a PNG unfit"
     (is (nil? (portal/png-problem (png-bytes 128 128))))
@@ -659,7 +684,7 @@
 
 (deftest every-feedback-channel-has-its-form
   (let [{:keys [channels repo]} (:feedback site)]
-    (is (= repo "https://github.com/EchoJustus/clogem-support") "the forms below are this repository's")
+    (is (= repo "https://github.com/Cloyez/_sites") "the forms below are this repository's")
     (doseq [{:keys [discussion issue-form title]} channels]
       (testing title
         (let [file (if discussion
@@ -933,7 +958,7 @@
     (is (str/includes? (slurp "icons/clogem-wmark.svg") "SPDX-License-Identifier: EPL-2.0"))
     (let [readme (slurp "icons/README.md")]
       (is (re-find #"`clogem-press\.png`[^\n]*EPL-2\.0" readme) "a PNG carries no header: the README states its licence")
-      (is (re-find #"`clogem-hstry\.png`[^\n]*all rights reserved" readme))
+      (is (re-find #"`cloview\.png`[^\n]*EPL-2\.0 OR GPL-2\.0-or-later" readme))
       (testing "the hub's own mark: all rights reserved, in its first line and in the README"
         (doseq [f ["icons/clogem-support.svg" "icons/clogem-support-favicon.svg"]]
           (is (str/starts-with? (slurp f) "<!-- Copyright 2026 EchoJustus. All rights reserved. Part of clogem-support. -->") f)

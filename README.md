@@ -1,15 +1,15 @@
 # clogem-support
 
 Help, contact and privacy policies for Clogem apps, and the open-source
-projects they are built on: **https://echojustus.github.io/clogem-support/**,
-also in [繁體中文](https://echojustus.github.io/clogem-support/zh-hant/),
-[简体中文](https://echojustus.github.io/clogem-support/zh-hans/),
-[Português](https://echojustus.github.io/clogem-support/pt/) and
-[Español](https://echojustus.github.io/clogem-support/es/).
+projects they are built on: **https://cloyez.github.io/_sites/**,
+also in [繁體中文](https://cloyez.github.io/_sites/zh-hant/),
+[简体中文](https://cloyez.github.io/_sites/zh-hans/),
+[Português](https://cloyez.github.io/_sites/pt/) and
+[Español](https://cloyez.github.io/_sites/es/).
 
-- **Ask a question:** [Discussions, Q&A](https://github.com/EchoJustus/clogem-support/discussions/new?category=q-a).
-- **Share feedback or an idea:** [Discussions, Ideas](https://github.com/EchoJustus/clogem-support/discussions/new?category=ideas).
-- **Report a bug:** [the bug report form](https://github.com/EchoJustus/clogem-support/issues/new?template=bug-report.yml).
+- **Ask a question:** [Discussions, Q&A](https://github.com/Cloyez/_sites/discussions/new?category=q-a).
+- **Share feedback or an idea:** [Discussions, Ideas](https://github.com/Cloyez/_sites/discussions/new?category=ideas).
+- **Report a bug:** [the bug report form](https://github.com/Cloyez/_sites/issues/new?template=bug-report.yml).
   Say which app and version.
 - All of these are public: leave out personal details, license keys and
   videos.
@@ -19,10 +19,10 @@ also in [繁體中文](https://echojustus.github.io/clogem-support/zh-hant/),
 
 | App or project | Support and privacy |
 |---|---|
-| Wmark Pro: Video Watermarker | https://echojustus.github.io/clogem-support/wmark-pro/ |
-| clogem-press | https://echojustus.github.io/clogem-support/clogem-press/ |
+| Wmark Pro: Video Watermarker | https://cloyez.github.io/_sites/wmark-pro/ |
+| clogem-press | https://cloyez.github.io/_sites/clogem-press/ |
 
-The open-source projects (clogem-wmark, clogem-press) take issues and
+The open-source projects (cloview, clogem-press, clogem-wmark) take issues and
 pull requests in their own repositories.
 
 **Maintainers,** Claude and other AI agents included: read `CLAUDE.md`
@@ -62,11 +62,12 @@ Three parts, in this order (owner, 2026-10-02; the apps first since
    (the Microsoft Store for Wmark Pro), its page (features and support)
    and its policy, and a note that tools like clogem-press will get Pro
    editions as they mature.
-2. **Open-source core software:** clogem-hstry, clogem-press and
+2. **Open-source core software:** cloview, clogem-press and
    clogem-wmark, each with its icon, any support page and documentation of
    its own (in the reader's language when available, else marked as
-   English), and a link to its source (or, while the source isn't public,
-   a line that says so).
+   English), its licence metadata, and a folded bottom-right corner linking
+   to its source on GitHub (or, while the source isn't public, a line that
+   says so).
 3. **Feedback & support:** the Discussions categories and the bug report
    form (below, "Feedback"), and the business address for what shouldn't
    be public.
@@ -178,11 +179,11 @@ default:
 
 | Language | Address | Written for | `lang` |
 |---|---|---|---|
-| English | `/clogem-support/` | everyone else too | `en` |
-| Traditional Chinese | `/clogem-support/zh-hant/` | any reader of it, in Taiwan's words (軟體, 影片, 浮水印, 專案, 帳號), not Hong Kong's | `zh-Hant-TW` |
-| Simplified Chinese | `/clogem-support/zh-hans/` | any reader of it, in the mainland's usage (软件, 视频, 账号) | `zh-Hans` |
-| Portuguese | `/clogem-support/pt/` | Brazil, and Portugal too (below) | `pt-BR` |
-| Spanish | `/clogem-support/es/` | Spain (tú, vídeo, aplicación), and Latin America too | `es-ES` |
+| English | `/_sites/` | everyone else too | `en` |
+| Traditional Chinese | `/_sites/zh-hant/` | any reader of it, in Taiwan's words (軟體, 影片, 浮水印, 專案, 帳號), not Hong Kong's | `zh-Hant-TW` |
+| Simplified Chinese | `/_sites/zh-hans/` | any reader of it, in the mainland's usage (软件, 视频, 账号) | `zh-Hans` |
+| Portuguese | `/_sites/pt/` | Brazil, and Portugal too (below) | `pt-BR` |
+| Spanish | `/_sites/es/` | Spain (tú, vídeo, aplicación), and Latin America too | `es-ES` |
 
 - **No script picks the language.** GitHub Pages serves files as they
   are, and without JavaScript nothing can read the browser's language. So
@@ -310,7 +311,7 @@ clojure -M:record --display :99 --shots trailers/wmark-pro/recording.edn --out t
   `.gitignore`): MIT, see [LICENSE](LICENSE).
 - **The open-source projects' icons** in `icons/` keep their projects'
   licences: clogem-wmark's and clogem-press's are EPL-2.0
-  (`icons/EPL-2.0.txt`), clogem-hstry's is all rights reserved
+  (`icons/EPL-2.0.txt`), cloview's is EPL-2.0 OR GPL-2.0-or-later
   (`icons/README.md`).
 - **Third-party parts** keep their own licences: the footage in
   `trailers/` is the U.S. Bureau of Land Management's, public domain,
