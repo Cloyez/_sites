@@ -443,8 +443,9 @@
                   "<path d=\"M2.2 6.2h11.6M6.8 6.2v7.4\"/></g></svg>")
    :support  (str "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">"
                   "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\">"
-                  "<circle cx=\"8\" cy=\"8\" r=\"6\"/><circle cx=\"8\" cy=\"8\" r=\"2.4\"/>"
-                  "<path d=\"m3.8 3.8 2.5 2.5m3.4 3.4 2.5 2.5m0-8.4-2.5 2.5M6.3 9.7l-2.5 2.5\"/></g></svg>")
+                  "<circle cx=\"8\" cy=\"8\" r=\"6.1\"/>"
+                  "<path d=\"M6.15 6.1a1.95 1.95 0 0 1 3.7.65c0 1.25-1.85 1.5-1.85 2.55\"/></g>"
+                  "<circle cx=\"8\" cy=\"11.55\" r=\".82\" fill=\"currentColor\"/></svg>")
    :docs     (str "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">"
                   "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\" "
                   "d=\"M8 4.2c-1.5-1.1-3.6-1.4-5.7-.9v9.1c2.1-.5 4.2-.2 5.7.9m0-9.1c1.5-1.1 3.6-1.4 5.7-.9v9.1c-2.1-.5-4.2-.2-5.7.9m0-9.1v9.1\"/></svg>")
@@ -652,15 +653,27 @@
      ;; compact, uniform card actions
      ".links{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.95rem}"
      ".card-lower .links{margin-top:0}"
+     ".project .links{flex-wrap:nowrap;gap:.32rem}"
      (str ".links a{display:inline-flex;align-items:center;gap:.38rem;padding:.34rem .72rem;border-radius:.55rem;border:1px solid var(--border);"
           "background:transparent;color:var(--text);font-weight:600;font-size:.84rem;line-height:1.3;text-decoration:none;"
           "transition:border-color .18s ease,background-color .18s ease,color .18s ease}")
+     ".project .links a{flex:none;white-space:nowrap;font-size:.8rem;gap:.3rem;padding:.34rem .54rem}"
+     ".project .links a.primary+a.icon-expand{margin-left:auto}"
      ".links a:hover{border-color:var(--focus);background:var(--surface-2);color:var(--heading)}"
      ".links a.primary{background:var(--chip);color:var(--chip-ink);border-color:var(--chip-border)}"
      ".links a.primary:hover{background:var(--chip-hover);border-color:var(--focus);color:var(--chip-ink)}"
-     ".links a .ico{flex:none;width:.88rem;height:.88rem;opacity:.82}"
+     ".links a .ico{flex:none;width:.88rem;height:.88rem;opacity:.82;transition:opacity .18s ease}"
+     ".links a:hover .ico,.links a:focus-visible .ico{opacity:1}"
+     (str ".links a.icon-expand{gap:0;padding:.34rem .46rem;"
+          "transition:border-color .18s ease,background-color .18s ease,color .18s ease,padding .24s cubic-bezier(.22,1,.36,1),gap .24s cubic-bezier(.22,1,.36,1)}")
+     (str ".links a.icon-expand .lbl{display:grid;grid-template-columns:0fr;opacity:0;"
+          "transition:grid-template-columns .24s cubic-bezier(.22,1,.36,1),opacity .18s ease}")
+     ".links a.icon-expand .lbl-in{display:inline-flex;align-items:center;gap:.2rem;overflow:hidden;white-space:nowrap;min-width:0}"
+     ".links a.icon-expand:hover,.links a.icon-expand:focus-visible,.links a.icon-expand:active{gap:.28rem;padding:.34rem .5rem}"
+     ".links a.icon-expand:hover .lbl,.links a.icon-expand:focus-visible .lbl,.links a.icon-expand:active .lbl{grid-template-columns:1fr;opacity:1}"
      (str ".lang-tag{display:inline-block;margin-left:.08rem;padding:.05rem .28rem;border-radius:.26rem;border:1px solid var(--border);"
           "background:var(--surface-2);color:var(--muted);font-size:.64rem;font-weight:700;letter-spacing:.04em;line-height:1.25}")
+     ".lbl-in .lang-tag{margin-left:0;padding:.04rem .22rem}"
      ".links a.primary .lang-tag{background:var(--surface);border-color:var(--chip-border);color:var(--chip-ink)}"
      ;; quiet GitHub-style footer row for open-source licence metadata
      (str ".card-foot{display:flex;align-items:center;min-height:2.15rem;padding:.9rem 2.9rem 0 0;"
@@ -738,9 +751,10 @@
      (str "footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.5rem;margin-top:clamp(3.5rem,9vw,5.5rem);"
           "padding-top:1.4rem;border-top:1px solid var(--border);font-size:.88rem;color:var(--muted)}")
      "footer p{margin:0}"
-     "@media (prefers-reduced-motion:reduce){:root,.theme label,.store,.button,.button span,.langs .chevron,.jump a,.links a,.license,.tip,.repo-corner,.repo-corner::before,.repo-corner::after,.repo-corner .gh-ico{transition:none}.store:hover,.button:hover span,.repo-corner:hover .gh-ico,.repo-corner:focus-visible .gh-ico{transform:none}}"
+     "@media (prefers-reduced-motion:reduce){:root,.theme label,.store,.button,.button span,.langs .chevron,.jump a,.links a,.links a .ico,.links a.icon-expand,.links a.icon-expand .lbl,.license,.tip,.repo-corner,.repo-corner::before,.repo-corner::after,.repo-corner .gh-ico{transition:none}.store:hover,.button:hover span,.repo-corner:hover .gh-ico,.repo-corner:focus-visible .gh-ico{transform:none}}"
      (str "@media print{:root{--bg:#fff;--surface:#fff;--surface-2:#fff;--text:#000;--muted:#333;--heading:#000;--link:#000;--border:#bbb;--shadow:none}"
-          "body{background:#fff}.app::before,.project::before,.tip,.repo-corner::before,.repo-corner::after,.jump,.theme,.langs{display:none}}")]
+          "body{background:#fff}.links a.icon-expand{gap:.28rem;padding:.34rem .5rem}.links a.icon-expand .lbl{grid-template-columns:1fr;opacity:1}"
+          ".app::before,.project::before,.tip,.repo-corner::before,.repo-corner::after,.jump,.theme,.langs{display:none}}")]
     (for [{:keys [folder accent]} apps]
       (format ".app-%s::before{background:linear-gradient(90deg,%s,%s)}" folder (first accent) (second accent)))
     (for [{:keys [id accent]} projects]
@@ -891,15 +905,20 @@
 (defn- action-link
   "A compact card action button with a small icon, and a compact EN badge
   when falling back to English from another language (with the full
-  localized note for screen readers)."
-  [ui primary? icon-key attrs label in-english?]
-  [(if primary? :a.primary :a)
-   (cond-> attrs in-english? (assoc :hreflang "en"))
-   (h/raw (ui-icons icon-key))
-   [:span label]
-   (when in-english?
-     (list [:span.lang-tag {:aria-hidden "true"} "EN"]
-           [:span.sr (:in-english ui)]))])
+  localized note for screen readers). When `expand?` is true, the label
+  stays collapsed to the icon until hover, focus or active."
+  [ui primary? expand? icon-key attrs label in-english?]
+  (let [tag   (cond primary? :a.primary expand? :a.icon-expand :else :a)
+        inner (list [:span label]
+                    (when in-english?
+                      (list [:span.lang-tag {:aria-hidden "true"} "EN"]
+                            [:span.sr (:in-english ui)])))]
+    [tag
+     (cond-> attrs in-english? (assoc :hreflang "en"))
+     (h/raw (ui-icons icon-key))
+     (if expand?
+       [:span.lbl [:span.lbl-in inner]]
+       inner)]))
 
 (defn- project-link
   "A project's link (:overview, :docs, :manual or :support) in `current`'s
@@ -931,7 +950,8 @@
          (when (seq links)
            [:nav.links {:aria-label (fill (:links-label ui) {:name name})}
             (map-indexed (fn [i {:keys [icon attrs label in-english?]}]
-                           (action-link ui (zero? i) icon attrs label in-english?))
+                           (let [primary? (zero? i)]
+                             (action-link ui primary? (not primary?) icon attrs label in-english?)))
                          links)])
          [:div.card-foot
           [:span.license {:tabindex "0" :aria-label tip}
@@ -965,9 +985,9 @@
          [:span [:small (:download-from ui)] [:strong (:name store)]]]
         [:span.store-note (:note store)]])
      [:nav.links {:aria-label (fill (:links-label ui) {:name name})}
-      (action-link ui true :support {:href (href base page)} (:features ui) in-english?)
-      (action-link ui false :privacy {:href (href base (str page "#privacy"))} (:privacy ui) in-english?)
-      (action-link ui false :feedback {:href "#feedback"} (:feedback ui) false)]]))
+      (action-link ui true false :support {:href (href base page)} (:features ui) in-english?)
+      (action-link ui false false :privacy {:href (href base (str page "#privacy"))} (:privacy ui) in-english?)
+      (action-link ui false false :feedback {:href "#feedback"} (:feedback ui) false)]]))
 
 (defn index-body
   "The front page's <body> in the language `current`, from `site` in its

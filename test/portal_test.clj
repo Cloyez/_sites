@@ -404,18 +404,30 @@
                 (second (re-find (re-pattern (str "(?s)<article class=\"project project-" id "\">(.*?)</article>")) html)))
         ui    (fn [id] (if (= id "en") (:ui site) (get-in translations [id :ui])))
         has-action? (fn [c primary? href label in-english? en-note]
-                      (boolean
-                       (re-find (re-pattern
-                                 (str "<a" (when primary? " class=\"primary\"")
-                                      " href=\"" (java.util.regex.Pattern/quote href) "\""
-                                      (when in-english? " hreflang=\"en\"")
-                                      ">.*?<span>" (java.util.regex.Pattern/quote (esc label)) "</span>"
-                                      (when in-english?
-                                        (str "<span aria-hidden=\"true\" class=\"lang-tag\">EN</span><span class=\"sr\">"
-                                             (java.util.regex.Pattern/quote (esc en-note)) "</span>"))
-                                      "</a>"))
-                                c)))]
+                      (let [expand? (not primary?)
+                            inner   (str "<span>" (java.util.regex.Pattern/quote (esc label)) "</span>"
+                                         (when in-english?
+                                           (str "<span aria-hidden=\"true\" class=\"lang-tag\">EN</span><span class=\"sr\">"
+                                                (java.util.regex.Pattern/quote (esc en-note)) "</span>")))]
+                        (boolean
+                         (re-find (re-pattern
+                                   (str "<a class=\"" (if primary? "primary" "icon-expand") "\""
+                                        " href=\"" (java.util.regex.Pattern/quote href) "\""
+                                        (when in-english? " hreflang=\"en\"")
+                                        ">.*?"
+                                        (if expand?
+                                          (str "<span class=\"lbl\"><span class=\"lbl-in\">" inner "</span></span>")
+                                          inner)
+                                        "</a>"))
+                                  c))))]
     (is (zero? exit) said)
+    (testing "project action CSS aligns primary left, expands icon-only secondary pills on hover/focus, and uses a help-circle Support icon"
+      (let [style (second (re-find #"(?s)<style>(.*?)</style>" (built "en")))]
+        (is (str/includes? style ".project .links{flex-wrap:nowrap;gap:.32rem}"))
+        (is (str/includes? style ".project .links a.primary+a.icon-expand{margin-left:auto}"))
+        (is (str/includes? style ".links a.icon-expand .lbl{display:grid;grid-template-columns:0fr;opacity:0;"))
+        (is (str/includes? style ".links a.icon-expand:hover .lbl,.links a.icon-expand:focus-visible .lbl,.links a.icon-expand:active .lbl{grid-template-columns:1fr;opacity:1}"))
+        (is (str/includes? (built "en") "<circle cx=\"8\" cy=\"11.55\" r=\".82\" fill=\"currentColor\"/></svg>"))))
     (testing "cloview: overview first (in all five languages), then manual (English), then support (#help in all five languages), plus GitHub folded corner and licence metadata"
       (doseq [[id overview-url support-url manual-english?]
               [["en"      "https://cloyez.github.io/_sites/cloview/"         "https://cloyez.github.io/_sites/cloview/#help"         false]
@@ -425,7 +437,7 @@
                ["es"      "https://cloyez.github.io/_sites/cloview/es-ES/"   "https://cloyez.github.io/_sites/cloview/es-ES/#help"   true]]
               :let [c (card (built id) "cloview")
                     u (ui id)
-                    manual-url "https://cloyez.github.io/cloview-core/"]]
+                    manual-url "https://cloyez.github.io/_sites/cloview-core/"]]
         (testing id
           (is (some? c))
           (is (has-action? c true overview-url (:overview u) false (:in-english u))
@@ -501,7 +513,7 @@
                 "its :docs :languages must map other language :ids to https addresses"]
                ["http :overview :url"    #(assoc-in % [:open-source :projects 0 :overview :url] "http://cloyez.github.io/_sites/cloview/")
                 "its :overview needs an https :url"]
-               ["http :manual :url"      #(assoc-in % [:open-source :projects 0 :manual :url] "http://cloyez.github.io/cloview-core/")
+               ["http :manual :url"      #(assoc-in % [:open-source :projects 0 :manual :url] "http://cloyez.github.io/_sites/cloview-core/")
                 "its :manual needs an https :url"]
                ["http :support :url"     #(assoc-in % [:open-source :projects 1 :support :url] "http://cloyez.github.io/_sites/clogem-press/#help")
                 "its :support needs an https :url"]

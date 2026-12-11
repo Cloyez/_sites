@@ -88,7 +88,7 @@
                            "zh-hans" "https://cloyez.github.io/_sites/cloview/zh-Hans/"
                            "pt"      "https://cloyez.github.io/_sites/cloview/pt-BR/"
                            "es"      "https://cloyez.github.io/_sites/cloview/es-ES/"}}
-    :manual   {:url       "https://cloyez.github.io/cloview-core/"}
+    :manual   {:url       "https://cloyez.github.io/_sites/cloview/"}
     :support  {:url       "https://cloyez.github.io/_sites/cloview/#help"
                :languages {"zh-hant" "https://cloyez.github.io/_sites/cloview/zh-Hant/#help"
                            "zh-hans" "https://cloyez.github.io/_sites/cloview/zh-Hans/#help"
