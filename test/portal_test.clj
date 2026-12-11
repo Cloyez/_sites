@@ -437,7 +437,7 @@
                ["es"      "https://cloyez.github.io/_sites/cloview/es-ES/"   "https://cloyez.github.io/_sites/cloview/es-ES/#help"   true]]
               :let [c (card (built id) "cloview")
                     u (ui id)
-                    manual-url "https://cloyez.github.io/_sites/cloview-core/"]]
+                    manual-url "https://cloyez.github.io/cloview-core/"]]
         (testing id
           (is (some? c))
           (is (has-action? c true overview-url (:overview u) false (:in-english u))
