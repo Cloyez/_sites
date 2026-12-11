@@ -6,11 +6,11 @@
 ;; 軟件, 水印, 項目), for any reader of Traditional Chinese. Every word
 ;; site.edn gives, in its shape, and nothing else (bb test checks it); the
 ;; names of the apps, projects and stores stay as they are.
-{:title "Clogem 支援中心"
- :lead  "Clogem 應用程式的說明、聯絡方式與隱私權政策，以及這些應用程式所採用的開放原始碼專案。"
+{:title "Cloyez"
+ :lead  "Cloyez 應用程式的說明、聯絡方式與隱私權政策，以及這些應用程式所採用的開放原始碼專案。"
 
  :ui
- {:heading               "支援中心"
+ {:heading               "應用與開源"
   :description-tail      "每個應用程式的支援頁面都列有聯絡方式與隱私權政策。"
   :on-this-page          "本頁內容"
   :jump-apps             "應用程式"
@@ -28,7 +28,9 @@
   :later-label           "即將推出"
   :open-source-tag       "開放原始碼 · {license}"
   :links-label           "{name} 的連結"
+  :overview              "概覽"
   :docs                  "文件"
+  :manual                "手冊"
   :source                "GitHub 上的原始碼"
   :get-label             "從 {store} 取得 {app}"
   :download-from         "下載自"
@@ -43,7 +45,7 @@
   :not-found-title       "找不到網頁"
   :not-found-text        "這個網址沒有網頁。"
   :not-found-where       "前往"
-  :not-found-description "這個網頁不屬於 Clogem 支援中心。"}
+  :not-found-description "這個網頁不屬於 Cloyez。"}
 
  :open-source
  {:title "開放原始碼核心軟體"

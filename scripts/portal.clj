@@ -89,7 +89,7 @@
       (when-not (seq projects) [":open-source must list at least one project"])
       (when (and (seq projects) (not (apply distinct? (map :id projects))))
         [":open-source's projects must each have their own :id"])
-      (for [{:keys [id name subtitle about icon accent support docs repo license status] :as project} projects
+      (for [{:keys [id name subtitle about icon accent overview docs manual support repo license status] :as project} projects
             problem [(when-not (and (string? id) (re-matches one-name id))
                        "its :id must be one lowercase name")
                      (when-not (every? text? [name subtitle about])
@@ -104,8 +104,10 @@
                        "its :repo must be a GitHub repository's https address")
                      (when (and (some? repo) (not (text? license)))
                        "with a :repo, it names its :license")
-                     (project-link-problem :support support other-langs)
+                     (project-link-problem :overview overview other-langs)
                      (project-link-problem :docs docs other-langs)
+                     (project-link-problem :manual manual other-langs)
+                     (project-link-problem :support support other-langs)
                      (when (and (some? status) (not (text? status)))
                        "its :status must be text")]
             :when problem]
@@ -180,7 +182,7 @@
   templates: {app}, {store}, {name} and {license} are filled in."
   [:heading :description-tail :on-this-page :jump-apps :jump-open-source :jump-feedback
    :language :theme :theme-auto :theme-auto-title :theme-light :theme-light-title
-   :theme-dark :theme-dark-title :later :later-label :open-source-tag :links-label :docs :source
+   :theme-dark :theme-dark-title :later :later-label :open-source-tag :links-label :overview :docs :manual :source
    :get-label :download-from :features :privacy :feedback :in-english :browse
    :business-title :business-about :footer-privacy
    :not-found-title :not-found-text :not-found-where :not-found-description])
@@ -407,9 +409,9 @@
       (when (re-find #"(?i)\sstyle\s*=" svg) "it has a style attribute")))
 
 (def ^:private hub-mark-files
-  "The hub's own mark, the Clogem Support mark from the clogem icon family
-  (icons/README.md): the drawing the header shows, and the favicon's own
-  drawing, made to stay sharp at 16 and 32 pixels."
+  "The site's own mark, from the icon family (icons/README.md): the
+  drawing the header shows, and the favicon's own drawing, made to stay
+  sharp at 16 and 32 pixels."
   {:header "icons/clogem-support.svg" :favicon "icons/clogem-support-favicon.svg"})
 
 (defn- hub-mark
@@ -435,7 +437,11 @@
 (def ^:private ui-icons
   "Small 16x16 UI icons for card actions, licence metadata and the GitHub
   corner fold: plain inline SVGs in currentColor."
-  {:support  (str "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">"
+  {:overview (str "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">"
+                  "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\">"
+                  "<rect x=\"2.2\" y=\"2.4\" width=\"11.6\" height=\"11.2\" rx=\"2\"/>"
+                  "<path d=\"M2.2 6.2h11.6M6.8 6.2v7.4\"/></g></svg>")
+   :support  (str "<svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">"
                   "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\">"
                   "<circle cx=\"8\" cy=\"8\" r=\"6\"/><circle cx=\"8\" cy=\"8\" r=\"2.4\"/>"
                   "<path d=\"m3.8 3.8 2.5 2.5m3.4 3.4 2.5 2.5m0-8.4-2.5 2.5M6.3 9.7l-2.5 2.5\"/></g></svg>")
@@ -847,7 +853,7 @@
       [:div.brand
        [:span.mark {:aria-hidden "true"} (h/raw (get-in site [:mark :header]))]
        [:div
-        [:p.eyebrow "Clogem"]
+        [:p.eyebrow "Cloyez"]
         [:h1 (:heading ui)]]]
       [:div.controls
        (theme-switcher ui)
@@ -896,9 +902,9 @@
            [:span.sr (:in-english ui)]))])
 
 (defn- project-link
-  "A project's link (its :support page or its :docs) in `current`'s language
-  when :languages names one, else its English :url: from a page in another
-  language, that carries hreflang and an EN marker."
+  "A project's link (:overview, :docs, :manual or :support) in `current`'s
+  language when :languages names one, else its English :url: from a page
+  in another language, that carries hreflang and an EN marker."
   [english? current icon-key label {:keys [url languages]}]
   (let [own         (when-not english? (get languages (:id current)))
         in-english? (not (or english? (some? own)))]
@@ -907,7 +913,7 @@
      :label       label
      :in-english? in-english?}))
 
-(defn- project-card [ui english? current {:keys [id name subtitle about icon-uri support docs repo license status]}]
+(defn- project-card [ui english? current {:keys [id name subtitle about icon-uri overview docs manual support repo license status]}]
   [:article {:class (str "project project-" id)}
    [:img.app-icon {:src icon-uri :alt "" :width "56" :height "56"}]
    [:h3 name]
@@ -915,8 +921,10 @@
    [:p.about about]
    (if repo
      (let [links (keep identity
-                       [(when support (project-link english? current :support (:features ui) support))
-                        (when docs    (project-link english? current :docs (:docs ui) docs))])
+                       [(when overview (project-link english? current :overview (:overview ui) overview))
+                        (when docs     (project-link english? current :docs (:docs ui) docs))
+                        (when manual   (project-link english? current :docs (:manual ui) manual))
+                        (when support  (project-link english? current :support (:features ui) support))])
            {:keys [short tip]} (license-meta ui license)]
        (list
         [:div.card-lower
@@ -1007,7 +1015,7 @@
          [:div.help-item
           [:h3 (:business-title ui)]
           [:p (:business-about ui)]
-          [:p [:a.go {:href (mailto (:business site) "Clogem")} (:business site)]]]]]]
+          [:p [:a.go {:href (mailto (:business site) "Cloyez")} (:business site)]]]]]]
       (footer ui year)]]))
 
 (defn not-found-body

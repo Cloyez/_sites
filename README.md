@@ -1,6 +1,6 @@
-# clogem-support
+# Cloyez
 
-Help, contact and privacy policies for Clogem apps, and the open-source
+Help, contact and privacy policies for Cloyez apps, and the open-source
 projects they are built on: **https://cloyez.github.io/_sites/**,
 also in [繁體中文](https://cloyez.github.io/_sites/zh-hant/),
 [简体中文](https://cloyez.github.io/_sites/zh-hans/),
@@ -17,9 +17,10 @@ also in [繁體中文](https://cloyez.github.io/_sites/zh-hant/),
 - **Each app's or project's own support address and privacy policy** are on
   its page:
 
-| App or project | Support and privacy |
+| App or project | Overview, support and privacy |
 |---|---|
 | Wmark Pro: Video Watermarker | https://cloyez.github.io/_sites/wmark-pro/ |
+| cloview | https://cloyez.github.io/_sites/cloview/ |
 | clogem-press | https://cloyez.github.io/_sites/clogem-press/ |
 
 The open-source projects (cloview, clogem-press, clogem-wmark) take issues and
@@ -63,11 +64,11 @@ Three parts, in this order (owner, 2026-10-02; the apps first since
    and its policy, and a note that tools like clogem-press will get Pro
    editions as they mature.
 2. **Open-source core software:** cloview, clogem-press and
-   clogem-wmark, each with its icon, any support page and documentation of
-   its own (in the reader's language when available, else marked as
-   English), its licence metadata, and a folded bottom-right corner linking
-   to its source on GitHub (or, while the source isn't public, a line that
-   says so).
+   clogem-wmark, each with its icon, its overview, documentation or manual,
+   and help/support links when available (in the reader's language when
+   translated, else marked as English), its licence metadata, and a folded
+   bottom-right corner linking to its source on GitHub (or, while the
+   source isn't public, a line that says so).
 3. **Feedback & support:** the Discussions categories and the bug report
    form (below, "Feedback"), and the business address for what shouldn't
    be public.
@@ -78,10 +79,9 @@ Each section opens with its heading alone, with no overline repeating it
 - `site/site.edn`: its words in English, the projects and apps it lists,
   in order, the store links, the feedback channels and the languages.
 - `site/i18n/<language>.edn`: the same words in each other language.
-- `icons/`: the open-source projects' icons and the hub's own mark (the
-  Clogem Support mark, in the header and as the favicon), copied from the
-  clogem icon set (`icons/README.md` says from where, and under which
-  licence).
+- `icons/`: the open-source projects' icons and the site's own mark (in
+  the header and as the favicon), copied from the icon set
+  (`icons/README.md` says from where, and under which licence).
 - `fonts/`: the English and Chinese pages' subsets of their text face
   (below, "Typography").
 - `scripts/portal.clj`: the generator, Babashka with the hiccup that ships
@@ -327,7 +327,7 @@ clojure -M:record --display :99 --shots trailers/wmark-pro/recording.edn --out t
   the words in `site/`, every page on the `gh-pages` branch (including the
   apps' support pages and privacy policies), the trailers in `trailers/`
   (videos, captions, words, recordings), and the names, logos and icons
-  of Clogem and its apps, the hub's own mark in `icons/` included (the
+  of Cloyez, Clogem and their apps, the site's own mark in `icons/` included (the
   projects' drawings in `icons/` under their projects' licences, above).
   The MIT license doesn't cover any of it, and no licence here grants a
   right to use the names or icons as marks.

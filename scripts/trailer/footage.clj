@@ -40,7 +40,7 @@
       ;; for a User-Agent that says who is asking, and answers bursts with
       ;; 429, which --retry waits out
       (p/shell "curl" "-fsSL" "--retry" "6" "--retry-delay" "20"
-               "-A" "clogem-support-trailer (https://github.com/EchoJustus/clogem-support)"
+               "-A" "cloyez-sites-trailer (https://github.com/Cloyez/_sites)"
                "-o" (str f) url))
     (let [got (trailer.footage/sha256 f)]
       (when-not (= sha256 got)

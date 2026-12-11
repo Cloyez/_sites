@@ -5,11 +5,11 @@
 ;; aplicación, informar de un error), for any reader of Spanish. Every
 ;; word site.edn gives, in its shape, and nothing else (bb test checks
 ;; it); the names of the apps, projects and stores stay as they are.
-{:title "Soporte Clogem"
- :lead  "Ayuda, contacto y políticas de privacidad de las aplicaciones de Clogem, y los proyectos de código abierto en los que se basan."
+{:title "Cloyez"
+ :lead  "Ayuda, contacto y políticas de privacidad de las aplicaciones de Cloyez, y los proyectos de código abierto en los que se basan."
 
  :ui
- {:heading               "Soporte"
+ {:heading               "Software"
   :description-tail      "La página de soporte de cada aplicación incluye sus datos de contacto y su política de privacidad."
   :on-this-page          "En esta página"
   :jump-apps             "Aplicaciones"
@@ -27,7 +27,9 @@
   :later-label           "Próximamente"
   :open-source-tag       "Código abierto · {license}"
   :links-label           "Enlaces de {name}"
+  :overview              "Resumen"
   :docs                  "Docs"
+  :manual                "Manual"
   :source                "Código fuente en GitHub"
   :get-label             "Consigue {app} en la {store}"
   :download-from         "Descárgalo en la"
@@ -42,7 +44,7 @@
   :not-found-title       "Página no encontrada"
   :not-found-text        "No hay ninguna página en esta dirección."
   :not-found-where       "Adónde ir"
-  :not-found-description "Esta página no forma parte de Soporte Clogem."}
+  :not-found-description "Esta página no forma parte de Cloyez."}
 
  :open-source
  {:title "Software principal de código abierto"

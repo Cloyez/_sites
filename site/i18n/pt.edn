@@ -6,11 +6,11 @@
 ;; "Languages", says why one Portuguese page serves Portugal too. Every
 ;; word site.edn gives, in its shape, and nothing else (bb test checks
 ;; it); the names of the apps, projects and stores stay as they are.
-{:title "Suporte Clogem"
- :lead  "Ajuda, contato e políticas de privacidade dos apps Clogem, e os projetos de código aberto em que eles se baseiam."
+{:title "Cloyez"
+ :lead  "Ajuda, contato e políticas de privacidade dos apps Cloyez, e os projetos de código aberto em que eles se baseiam."
 
  :ui
- {:heading               "Suporte"
+ {:heading               "Software"
   :description-tail      "A página de suporte de cada app traz os contatos e a política de privacidade dele."
   :on-this-page          "Nesta página"
   :jump-apps             "Apps"
@@ -28,7 +28,9 @@
   :later-label           "Em breve"
   :open-source-tag       "Código aberto · {license}"
   :links-label           "Links de {name}"
+  :overview              "Visão geral"
   :docs                  "Docs"
+  :manual                "Manual"
   :source                "Código-fonte no GitHub"
   :get-label             "Obtenha o {app} na {store}"
   :download-from         "Baixe na"
@@ -43,7 +45,7 @@
   :not-found-title       "Página não encontrada"
   :not-found-text        "Não há nenhuma página neste endereço."
   :not-found-where       "Para onde ir"
-  :not-found-description "Esta página não faz parte do Suporte Clogem."}
+  :not-found-description "Esta página não faz parte da Cloyez."}
 
  :open-source
  {:title "Software central de código aberto"

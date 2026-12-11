@@ -123,7 +123,7 @@
         (is (str/includes? index (str "href=\"" repo "/discussions\"")))
         (is (str/includes? index (str/replace note "'" "&apos;")))))
     (testing "and the business address, for what shouldn't be public"
-      (is (str/includes? index (str "href=\"mailto:" (:business site) "?subject=Clogem\""))))
+      (is (str/includes? index (str "href=\"mailto:" (:business site) "?subject=Cloyez\""))))
     (testing "the 404 page: served at any missing address, so its links are absolute"
       (is (str/includes? not-found "Page not found"))
       (is (str/includes? not-found (str "href=\"" (:url site) "\"")))
@@ -133,7 +133,7 @@
       (is (= "" nojekyll)))))
 
 (deftest the-hub-wears-its-own-mark
-  ;; the Clogem Support mark (owner, 2026-10-27), from icons/ (icons/README.md)
+  ;; the site mark (owner, 2026-10-27), from icons/ (icons/README.md)
   (let [drawing (fn [f] (str/trim (str/replace (slurp f) #"(?s)<!--.*?-->" "")))
         header  (drawing "icons/clogem-support.svg")
         favicon (drawing "icons/clogem-support-favicon.svg")
@@ -297,7 +297,7 @@
                         [:feedback :channels "bug-report.yml" :action]]]
             (is (str/includes? html (esc (get-in (if (= id "en") (portal/words site) tr) path))) (pr-str path))))
         (testing "the names stay as they are"
-          (doseq [n ["Wmark Pro" "Video Watermarker" "Microsoft Store" "clogem-press" "Clogem"]]
+          (doseq [n ["Wmark Pro" "Video Watermarker" "Microsoft Store" "clogem-press" "Cloyez"]]
             (is (str/includes? html n) n)))))))
 
 (deftest the-languages-are-a-dropdown
@@ -416,40 +416,64 @@
                                       "</a>"))
                                 c)))]
     (is (zero? exit) said)
-    (testing "clogem-press: support first (in all five languages), then docs (English or zh-Hans), plus GitHub folded corner and licence metadata"
-      (doseq [[id support-url docs-url docs-english?]
-              [["en"      "https://cloyez.github.io/_sites/clogem-press/"         "https://cloyez.github.io/clogem-press/"         false]
-               ["zh-hant" "https://cloyez.github.io/_sites/clogem-press/zh-Hant/" "https://cloyez.github.io/clogem-press/"         true]
-               ["zh-hans" "https://cloyez.github.io/_sites/clogem-press/zh-Hans/" "https://cloyez.github.io/clogem-press/zh-Hans/" false]
-               ["pt"      "https://cloyez.github.io/_sites/clogem-press/pt-BR/"   "https://cloyez.github.io/clogem-press/"         true]
-               ["es"      "https://cloyez.github.io/_sites/clogem-press/es-ES/"   "https://cloyez.github.io/clogem-press/"         true]]
+    (testing "cloview: overview first (in all five languages), then manual (English), then support (#help in all five languages), plus GitHub folded corner and licence metadata"
+      (doseq [[id overview-url support-url manual-english?]
+              [["en"      "https://cloyez.github.io/_sites/cloview/"         "https://cloyez.github.io/_sites/cloview/#help"         false]
+               ["zh-hant" "https://cloyez.github.io/_sites/cloview/zh-Hant/" "https://cloyez.github.io/_sites/cloview/zh-Hant/#help" true]
+               ["zh-hans" "https://cloyez.github.io/_sites/cloview/zh-Hans/" "https://cloyez.github.io/_sites/cloview/zh-Hans/#help" true]
+               ["pt"      "https://cloyez.github.io/_sites/cloview/pt-BR/"   "https://cloyez.github.io/_sites/cloview/pt-BR/#help"   true]
+               ["es"      "https://cloyez.github.io/_sites/cloview/es-ES/"   "https://cloyez.github.io/_sites/cloview/es-ES/#help"   true]]
+              :let [c (card (built id) "cloview")
+                    u (ui id)
+                    manual-url "https://cloyez.github.io/cloview-core/"]]
+        (testing id
+          (is (some? c))
+          (is (has-action? c true overview-url (:overview u) false (:in-english u))
+              "overview page is the primary action, never marked as English when translated")
+          (is (has-action? c false manual-url (:manual u) manual-english? (:in-english u))
+              "manual link carries hreflang and EN badge on non-English pages")
+          (is (has-action? c false support-url (:features u) false (:in-english u))
+              "support link points directly to the page's #help section in the reader's language")
+          (is (< (str/index-of c overview-url) (str/index-of c manual-url) (str/index-of c support-url))
+              "action order: overview, manual, support")
+          (is (str/includes? c "<span class=\"license-code\">EPL-2.0 / GPL-2.0+</span>"))
+          (is (str/includes? c "class=\"repo-corner\""))
+          (is (str/includes? c "href=\"https://github.com/Cloyez/cloview-core\"")))))
+    (testing "clogem-press: overview first (in all five languages), then docs (English or zh-Hans), then support (#help in all five languages), plus GitHub folded corner and licence metadata"
+      (doseq [[id overview-url docs-url support-url docs-english?]
+              [["en"      "https://cloyez.github.io/_sites/clogem-press/"         "https://cloyez.github.io/clogem-press/"         "https://cloyez.github.io/_sites/clogem-press/#help"         false]
+               ["zh-hant" "https://cloyez.github.io/_sites/clogem-press/zh-Hant/" "https://cloyez.github.io/clogem-press/"         "https://cloyez.github.io/_sites/clogem-press/zh-Hant/#help" true]
+               ["zh-hans" "https://cloyez.github.io/_sites/clogem-press/zh-Hans/" "https://cloyez.github.io/clogem-press/zh-Hans/" "https://cloyez.github.io/_sites/clogem-press/zh-Hans/#help" false]
+               ["pt"      "https://cloyez.github.io/_sites/clogem-press/pt-BR/"   "https://cloyez.github.io/clogem-press/"         "https://cloyez.github.io/_sites/clogem-press/pt-BR/#help"   true]
+               ["es"      "https://cloyez.github.io/_sites/clogem-press/es-ES/"   "https://cloyez.github.io/clogem-press/"         "https://cloyez.github.io/_sites/clogem-press/es-ES/#help"   true]]
               :let [c (card (built id) "clogem-press")
                     u (ui id)]]
         (testing id
           (is (some? c))
-          (is (has-action? c true support-url (:features u) false (:in-english u))
-              "support page is the primary action, never marked as English when translated")
+          (is (has-action? c true overview-url (:overview u) false (:in-english u))
+              "overview page is the primary action, never marked as English when translated")
           (is (has-action? c false docs-url (:docs u) docs-english? (:in-english u))
               "docs link carries hreflang and EN badge only when falling back to English")
-          (is (< (str/index-of c support-url) (str/index-of c docs-url)) "action order: support, then docs")
+          (is (has-action? c false support-url (:features u) false (:in-english u))
+              "support link points directly to the page's #help section in the reader's language")
+          (is (< (str/index-of c overview-url) (str/index-of c docs-url) (str/index-of c support-url))
+              "action order: overview, docs, support")
           (is (str/includes? c "<span class=\"license-code\">EPL-2.0</span>") "compact GitHub-style licence label")
           (is (str/includes? c "class=\"repo-corner\"") "GitHub source sits in the bottom-right folded corner")
           (is (str/includes? c "href=\"https://github.com/Cloyez/clogem-press\"")))))
-      (testing "cloview and clogem-wmark link their GitHub repos via the folded corner with no redundant action row"
+      (testing "clogem-wmark links its GitHub repo via the folded corner with no redundant action row"
         (doseq [{:keys [id]} languages
-                [proj repo short-lic] [["cloview" "https://github.com/Cloyez/cloview-core" "EPL-2.0 / GPL-2.0+"]
-                                       ["clogem-wmark" "https://github.com/EchoJustus/clogem-wmark" "EPL-2.0"]]
-                :let [c (card (built id) proj)
+                :let [c (card (built id) "clogem-wmark")
                       u (ui id)]]
-          (is (not (str/includes? c "<nav class=\"links\"")) (str proj " " id))
-          (is (str/includes? c (str "<span class=\"license-code\">" short-lic "</span>")) (str proj " " id))
-          (is (str/includes? c (str "href=\"" repo "\"")) (str proj " " id))
-          (is (str/includes? c (esc (:source u))) (str proj " " id))))
-    (testing "without :support, :docs becomes the primary action; an untranslated :support falls back to English"
+          (is (not (str/includes? c "<nav class=\"links\"")) (str "clogem-wmark " id))
+          (is (str/includes? c "<span class=\"license-code\">EPL-2.0</span>") (str "clogem-wmark " id))
+          (is (str/includes? c "href=\"https://github.com/EchoJustus/clogem-wmark\"") (str "clogem-wmark " id))
+          (is (str/includes? c (esc (:source u))) (str "clogem-wmark " id))))
+    (testing "without :overview, :docs becomes the primary action; an untranslated :support falls back to English"
       (let [{:keys [exit] alt :pages}
             (portal! pages "--config"
                      (config! #(-> %
-                                   (update-in [:open-source :projects 1] dissoc :support)
+                                   (update-in [:open-source :projects 1] dissoc :overview)
                                    (assoc-in [:open-source :projects 2 :support]
                                              {:url "https://cloyez.github.io/_sites/clogem-wmark/"}))))]
         (is (zero? exit))
@@ -457,7 +481,7 @@
         (is (has-action? (card (alt "zh-hans") "clogem-press") true "https://cloyez.github.io/clogem-press/zh-Hans/" "文档" false ""))
         (is (has-action? (card (alt "pt") "clogem-press") true "https://cloyez.github.io/clogem-press/" "Docs" true " (em inglês)"))
         (is (has-action? (card (alt "pt") "clogem-wmark") true "https://cloyez.github.io/_sites/clogem-wmark/" "Suporte" true " (em inglês)"))))
-    (testing "check-site rejects malformed :support and :docs maps"
+    (testing "check-site rejects malformed :overview, :docs, :manual and :support maps"
       (doseq [[what f problem]
               [["non-map :docs"          #(assoc-in % [:open-source :projects 1 :docs] "https://cloyez.github.io/clogem-press/")
                 "its :docs needs an https :url"]
@@ -475,9 +499,13 @@
                 "its :docs :languages must map other language :ids to https addresses"]
                ["non-map :languages"     #(assoc-in % [:open-source :projects 1 :docs :languages] ["zh-hans"])
                 "its :docs :languages must map other language :ids to https addresses"]
-               ["http :support :url"     #(assoc-in % [:open-source :projects 1 :support :url] "http://cloyez.github.io/_sites/clogem-press/")
+               ["http :overview :url"    #(assoc-in % [:open-source :projects 0 :overview :url] "http://cloyez.github.io/_sites/cloview/")
+                "its :overview needs an https :url"]
+               ["http :manual :url"      #(assoc-in % [:open-source :projects 0 :manual :url] "http://cloyez.github.io/cloview-core/")
+                "its :manual needs an https :url"]
+               ["http :support :url"     #(assoc-in % [:open-source :projects 1 :support :url] "http://cloyez.github.io/_sites/clogem-press/#help")
                 "its :support needs an https :url"]
-               ["unknown :support lang"  #(assoc-in % [:open-source :projects 1 :support :languages "de"] "https://cloyez.github.io/_sites/clogem-press/de/")
+               ["unknown :support lang"  #(assoc-in % [:open-source :projects 1 :support :languages "de"] "https://cloyez.github.io/_sites/clogem-press/de/#help")
                 "its :support :languages must map other language :ids to https addresses"]]]
         (testing what
           (let [problems (portal/check-site (f site))]

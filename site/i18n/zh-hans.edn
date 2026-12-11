@@ -5,11 +5,11 @@
 ;; written for the mainland's usage: 软件, 视频, 项目, 账号). Every word
 ;; site.edn gives, in its shape, and nothing else (bb test checks it); the
 ;; names of the apps, projects and stores stay as they are.
-{:title "Clogem 支持中心"
- :lead  "Clogem 应用的帮助、联系方式和隐私政策，以及这些应用所基于的开源项目。"
+{:title "Cloyez"
+ :lead  "Cloyez 应用的帮助、联系方式和隐私政策，以及这些应用所基于的开源项目。"
 
  :ui
- {:heading               "支持中心"
+ {:heading               "应用与开源"
   :description-tail      "每个应用的支持页面都列有联系方式和隐私政策。"
   :on-this-page          "本页内容"
   :jump-apps             "应用"
@@ -27,7 +27,9 @@
   :later-label           "即将推出"
   :open-source-tag       "开源 · {license}"
   :links-label           "{name} 的链接"
+  :overview              "概览"
   :docs                  "文档"
+  :manual                "手册"
   :source                "GitHub 上的源代码"
   :get-label             "从 {store} 获取 {app}"
   :download-from         "下载自"
@@ -42,7 +44,7 @@
   :not-found-title       "找不到页面"
   :not-found-text        "此地址没有页面。"
   :not-found-where       "前往"
-  :not-found-description "此页面不属于 Clogem 支持中心。"}
+  :not-found-description "此页面不属于 Cloyez。"}
 
  :open-source
  {:title "开源核心软件"

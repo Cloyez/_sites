@@ -6,8 +6,8 @@
 ;; gh-pages branch of this repository: each app publishes its own folder
 ;; there, and this page is the root. Everything here is public.
 {:url   "https://cloyez.github.io/_sites/"
- :title "Clogem Support"
- :lead  "Help, contact and privacy policies for Clogem apps, and the open-source projects they are built on."
+ :title "Cloyez"
+ :lead  "Help, contact and privacy policies for Cloyez apps, and the open-source projects they are built on."
 
  ;; The languages, in the order the language menu lists them (owner,
  ;; 2026-10-25; Traditional Chinese before Simplified since 2026-10-26).
@@ -30,7 +30,7 @@
  ;; filled in. :in-english follows a link to a page that is in English (an
  ;; app's page), so here it is empty.
  :ui
- {:heading               "Support"
+ {:heading               "Software"
   :description-tail      "Each app's support page has its contacts and its privacy policy."
   :on-this-page          "On this page"
   :jump-apps             "Apps"
@@ -48,7 +48,9 @@
   :later-label           "Coming later"
   :open-source-tag       "Open source · {license}"
   :links-label           "{name} links"
+  :overview              "Overview"
   :docs                  "Docs"
+  :manual                "Manual"
   :source                "Source on GitHub"
   :get-label             "Get {app} from the {store}"
   :download-from         "Download from the"
@@ -63,7 +65,7 @@
   :not-found-title       "Page not found"
   :not-found-text        "There's no page at this address."
   :not-found-where       "Where to go"
-  :not-found-description "This page isn't part of Clogem Support."}
+  :not-found-description "This page isn't part of Cloyez."}
 
  ;; The projects built in the open, in the order shown (the owner's,
  ;; 2026-10-02). Each icon is a file in icons/, an SVG or a PNG of at least
@@ -81,6 +83,17 @@
     :about    "Write desktop UIs once in Clojure (.cljc) as data and render real non-Chromium native apps on JavaFX (Windows, macOS, Linux) or WPF (.NET, Windows), with 3 design systems, i18n, streaming, plots, offline licensing, and a polyglot Go/R/Python bridge."
     :icon     "icons/cloview.png"
     :accent   ["#3AD8C6" "#047FD4"]
+    :overview {:url       "https://cloyez.github.io/_sites/cloview/"
+               :languages {"zh-hant" "https://cloyez.github.io/_sites/cloview/zh-Hant/"
+                           "zh-hans" "https://cloyez.github.io/_sites/cloview/zh-Hans/"
+                           "pt"      "https://cloyez.github.io/_sites/cloview/pt-BR/"
+                           "es"      "https://cloyez.github.io/_sites/cloview/es-ES/"}}
+    :manual   {:url       "https://cloyez.github.io/cloview-core/"}
+    :support  {:url       "https://cloyez.github.io/_sites/cloview/#help"
+               :languages {"zh-hant" "https://cloyez.github.io/_sites/cloview/zh-Hant/#help"
+                           "zh-hans" "https://cloyez.github.io/_sites/cloview/zh-Hans/#help"
+                           "pt"      "https://cloyez.github.io/_sites/cloview/pt-BR/#help"
+                           "es"      "https://cloyez.github.io/_sites/cloview/es-ES/#help"}}
     :repo     "https://github.com/Cloyez/cloview-core"
     :license  "EPL-2.0 OR GPL-2.0-or-later"}
    {:id       "clogem-press"
@@ -89,13 +102,18 @@
     :about    "Builds a knowledge base, blog, hybrid site, or docs from Markdown—themeable, extensible, with per-article translation switching decoupled from site UI. Runs on one zero-dependency Babashka binary for effortless setup, cross-platform compatibility, and reproducible builds made to last."
     :icon     "icons/clogem-press.png"
     :accent   ["#6BDDB7" "#0A7C5B"]
-    :support  {:url       "https://cloyez.github.io/_sites/clogem-press/"
+    :overview {:url       "https://cloyez.github.io/_sites/clogem-press/"
                :languages {"zh-hant" "https://cloyez.github.io/_sites/clogem-press/zh-Hant/"
                            "zh-hans" "https://cloyez.github.io/_sites/clogem-press/zh-Hans/"
                            "pt"      "https://cloyez.github.io/_sites/clogem-press/pt-BR/"
                            "es"      "https://cloyez.github.io/_sites/clogem-press/es-ES/"}}
     :docs     {:url       "https://cloyez.github.io/clogem-press/"
                :languages {"zh-hans" "https://cloyez.github.io/clogem-press/zh-Hans/"}}
+    :support  {:url       "https://cloyez.github.io/_sites/clogem-press/#help"
+               :languages {"zh-hant" "https://cloyez.github.io/_sites/clogem-press/zh-Hant/#help"
+                           "zh-hans" "https://cloyez.github.io/_sites/clogem-press/zh-Hans/#help"
+                           "pt"      "https://cloyez.github.io/_sites/clogem-press/pt-BR/#help"
+                           "es"      "https://cloyez.github.io/_sites/clogem-press/es-ES/#help"}}
     :repo     "https://github.com/Cloyez/clogem-press"
     :license  "EPL-2.0"}
    {:id       "clogem-wmark"

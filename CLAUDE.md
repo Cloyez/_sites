@@ -1,5 +1,5 @@
 <!-- Copyright 2026 EchoJustus. All rights reserved. Part of clogem-support. -->
-# clogem-support: standing rules for maintainers
+# Cloyez (`_sites`): standing rules for maintainers
 
 The rules every maintainer of this repository follows, Claude and any
 other AI agent included (`AGENTS.md` points here). Claude Code loads this

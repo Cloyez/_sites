@@ -33,8 +33,8 @@ every app's (`scripts/portal.clj`, `app-icon`).
 
 ## The hub's own mark
 
-The hub's own pages (the front page in every language, and the 404 page)
-show the Clogem Support mark in their header and as their favicon: a
+The site's own pages (the front page in every language, and the 404 page)
+show the site mark in their header and as their favicon: a
 frosted blue pane in front of a violet plane and a back plane whose edges
 run jade, then amber, the four products' colours in the order of the
 title's underline. It replaced the four flat tiles (owner, 2026-10-27).
